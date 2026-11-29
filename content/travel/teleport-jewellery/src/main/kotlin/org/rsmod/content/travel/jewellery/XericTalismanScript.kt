@@ -36,7 +36,7 @@ class XericTalismanScript @Inject constructor(private val caster: ItemTeleportCa
             chargedName = CHARGED,
             inertName = INERT,
             fangName = FANG,
-            bits = checkNotNull(ServerCacheManager.getVarObj(CHARGE_VAR.asRSCM(RSCMType.VAROBJ)))
+            bits = checkNotNull(ServerCacheManager.getVarObjBit(CHARGE_VAR.asRSCM(RSCMType.VAROBJBIT)))
                 .bits,
             max = MAX_CHARGES,
         )
@@ -126,7 +126,7 @@ class XericTalismanScript @Inject constructor(private val caster: ItemTeleportCa
         private const val CHARGED = "obj.xeric_talisman"
         private const val INERT = "obj.xeric_talisman_empty"
         private const val FANG = "obj.lizardman_fang"
-        private const val CHARGE_VAR = "varobj.charges_16383"
+        private const val CHARGE_VAR = "varobjbit.charges_16383"
         private const val MAX_CHARGES = 1_000
         private const val DISMANTLE_FANGS = 100
         private const val HONOUR = 4

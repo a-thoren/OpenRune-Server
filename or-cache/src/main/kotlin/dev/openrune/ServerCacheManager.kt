@@ -21,6 +21,7 @@ import dev.openrune.codec.osrs.StatTypeDecoder
 import dev.openrune.codec.osrs.VarConBitDecoder
 import dev.openrune.codec.osrs.VarConDecoder
 import dev.openrune.codec.osrs.VarObjBitDecoder
+import dev.openrune.codec.osrs.VarObjDecoder
 import dev.openrune.codec.osrs.VarnBitDecoder
 import dev.openrune.codec.osrs.VarnDecoder
 import dev.openrune.codec.osrs.VarpDecoder
@@ -69,6 +70,7 @@ object ServerCacheManager {
     private val varnbitTable = DenseIntMap<VarnBitType>()
     private val varconTable = DenseIntMap<VarConType>()
     private val varconbitTable = DenseIntMap<VarConBitType>()
+    private val varobjTable = DenseIntMap<VarObjType>()
     private val varobjBitTable = DenseIntMap<VarObjBitType>()
     private val paramsTable = DenseIntMap<ParamType>()
     private val huntTable = DenseIntMap<HuntModeType>()
@@ -98,6 +100,7 @@ object ServerCacheManager {
     private var varnbit: Map<Int, VarnBitType> = emptyMap()
     private var varcon: Map<Int, VarConType> = emptyMap()
     private var varconbit: Map<Int, VarConBitType> = emptyMap()
+    private var varobj: Map<Int, VarObjType> = emptyMap()
     private var varobjBit: Map<Int, VarObjBitType> = emptyMap()
     private var params: Map<Int, ParamType> = emptyMap()
     private var hunt: Map<Int, HuntModeType> = emptyMap()
@@ -159,6 +162,7 @@ object ServerCacheManager {
             ParamDecoder(rev).load(cache, paramsTable)
             HuntModeDecoder().load(cache, huntTable)
             VarnBitDecoder().load(cache, varnbitTable)
+            VarObjDecoder().load(cache, varobjTable)
             VarObjBitDecoder().load(cache, varobjBitTable)
             adoptTables()
             transmitVarps = varps.values.filter { !it.transmit.never }.sortedBy { it.id }
@@ -198,6 +202,7 @@ object ServerCacheManager {
         varnbit = adopt(varnbitTable)
         varcon = adopt(varconTable)
         varconbit = adopt(varconbitTable)
+        varobj = adopt(varobjTable)
         varobjBit = adopt(varobjBitTable)
         params = adopt(paramsTable)
         hunt = adopt(huntTable)
@@ -274,7 +279,9 @@ object ServerCacheManager {
 
     fun getVarCon(id: Int) = varcon[id]
 
-    fun getVarObj(id: Int) = varobjBit[id]
+    fun getVarObj(id: Int) = varobj[id]
+
+    fun getVarObjBit(id: Int) = varobjBit[id]
 
     fun getParam(id: Int) = params[id]
 

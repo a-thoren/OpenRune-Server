@@ -204,8 +204,15 @@ class PackServerConfig(
             create = { VarConType(it) },
         )
 
-        registerParsedOverlayPackType<VarObjBitType>(
+        registerParsedOverlayPackType<VarObjType>(
             table = "varobj",
+            decoder = VarObjDecoder(),
+            codec = { VarObjTypeCodec(it) },
+            create = { VarObjType(it) },
+        )
+
+        registerParsedOverlayPackType<VarObjBitType>(
+            table = "varobjbit",
             decoder = VarObjBitDecoder(),
             codec = { VarObjCodec(it) },
             create = { VarObjBitType(it) },

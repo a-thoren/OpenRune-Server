@@ -175,8 +175,8 @@ constructor(
     }
 
     private companion object {
-        const val AYAK_CHARGES = "varobj.charges_65535"
-        const val ETHER_VAROBJ = "varobj.tumeken_charges"
+        const val AYAK_CHARGES = "varobjbit.charges_65535"
+        const val ETHER_VAROBJ = "varobjbit.tumeken_charges"
         const val ACTIVATION_ETHER = 1_000
         const val MAGIC_DEFENCE_DRAIN = "varn.magic_defence_drain"
         const val SOUL_REND_DELAY = 5

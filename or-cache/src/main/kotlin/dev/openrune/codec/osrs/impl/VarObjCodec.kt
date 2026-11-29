@@ -13,6 +13,7 @@ class VarObjCodec(val custom: Map<Int, VarObjBitType>? = emptyMap()) :
         OpcodeList<VarObjBitType>().apply {
             add(DefinitionOpcode(1, OpcodeType.SHORT, VarObjBitType::startBit))
             add(DefinitionOpcode(2, OpcodeType.SHORT, VarObjBitType::endBit))
+            add(DefinitionOpcode(3, OpcodeType.USHORT, VarObjBitType::varobj))
         }
 
     override fun VarObjBitType.createData() {
@@ -20,6 +21,7 @@ class VarObjCodec(val custom: Map<Int, VarObjBitType>? = emptyMap()) :
 
         val type = custom[id] ?: return
 
+        varobj = type.varobj
         startBit = type.startBit
         endBit = type.endBit
     }

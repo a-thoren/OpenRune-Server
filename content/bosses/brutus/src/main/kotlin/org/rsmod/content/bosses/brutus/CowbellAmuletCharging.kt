@@ -96,13 +96,13 @@ class CowbellAmuletCharging @Inject constructor(private val charges: ObjChargeMa
         const val CHARGED = "obj.cowbell_amulet"
         const val EMPTY = "obj.cowbell_amulet_empty"
         const val AIR_RUNE = "obj.airrune"
-        const val CHARGES = "varobj.charges_16383"
+        const val CHARGES = "varobjbit.charges_16383"
         const val MAX_CHARGES = 1_000
         private const val CHARGE_SYNTH = "synth.crystal_armour_4"
         private const val UNCHARGE_SYNTH = "synth.crystal_armour_5"
 
         private val chargeBits by lazy {
-            checkNotNull(ServerCacheManager.getVarObj(CHARGES.asRSCM(RSCMType.VAROBJ))).bits
+            checkNotNull(ServerCacheManager.getVarObjBit(CHARGES.asRSCM(RSCMType.VAROBJBIT))).bits
         }
 
         fun afterTeleport(amulet: InvObj, left: Int): InvObj =

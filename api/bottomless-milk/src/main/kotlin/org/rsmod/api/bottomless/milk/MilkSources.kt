@@ -17,8 +17,8 @@ import org.rsmod.utils.bits.withBits
 public object MilkSources {
     public const val BUCKET_EMPTY: String = "obj.bottomless_milk_bucket"
     public const val BUCKET_FILLED: String = "obj.bottomless_milk_bucket_filled"
-    public const val USES: String = "varobj.charges_16383"
-    public const val TYPE: String = "varobj.bottomless_milk_type"
+    public const val USES: String = "varobjbit.charges_16383"
+    public const val TYPE: String = "varobjbit.bottomless_milk_type"
     public const val MAX_USES: Int = 10_000
     public const val MILK: String = "obj.bucket_milk"
     private const val TYPES = "enum.bottomless_milk_types"
@@ -87,7 +87,7 @@ public object MilkSources {
     }
 
     private fun varObjBits(name: String) =
-        checkNotNull(ServerCacheManager.getVarObj(name.asRSCM(RSCMType.VAROBJ))).bits
+        checkNotNull(ServerCacheManager.getVarObjBit(name.asRSCM(RSCMType.VAROBJBIT))).bits
 
     private fun enumValues(name: String): Map<Int, Any> =
         checkNotNull(ServerCacheManager.getEnum(name.asRSCM(RSCMType.ENUM))) { "Missing $name." }

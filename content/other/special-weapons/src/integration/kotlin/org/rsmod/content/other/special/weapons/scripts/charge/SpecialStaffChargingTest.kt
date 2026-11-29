@@ -198,8 +198,8 @@ class SpecialStaffChargingTest {
 
     private companion object {
         const val SLOT = 0
-        const val AYAK_CHARGES = "varobj.charges_65535"
-        const val AYAK_RUNE_MODE = "varobj.ayak_rune_charges"
-        const val ETHER_VAROBJ = "varobj.tumeken_charges"
+        const val AYAK_CHARGES = "varobjbit.charges_65535"
+        const val AYAK_RUNE_MODE = "varobjbit.ayak_rune_charges"
+        const val ETHER_VAROBJ = "varobjbit.tumeken_charges"
     }
 }

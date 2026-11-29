@@ -41,3 +41,5 @@ class VarConDecoder : ConfigDefinitionDecoder<VarConType>(VarConCodec(), 85)
 class VarObjBitDecoder : ConfigDefinitionDecoder<VarObjBitType>(VarObjCodec(), 86)
 
 class HuntModeDecoder : ConfigDefinitionDecoder<HuntModeType>(HuntCodec(), 87)
+
+class VarObjDecoder : ConfigDefinitionDecoder<VarObjType>(VarObjTypeCodec(), 88)

@@ -234,7 +234,7 @@ constructor(
         }
 
         private companion object {
-            const val CHARGE_VAROBJ = "varobj.venator_bow_charges"
+            const val CHARGE_VAROBJ = "varobjbit.venator_bow_charges"
             const val BOUNCE_RADIUS = 2
             const val BOUNCE_MAX_HIT_MULTIPLIER = 2.0 / 3.0
             const val RICOCHET_1_SYNTH = "synth.sotn_muspah_venator_bow_ricochet_p1_01"

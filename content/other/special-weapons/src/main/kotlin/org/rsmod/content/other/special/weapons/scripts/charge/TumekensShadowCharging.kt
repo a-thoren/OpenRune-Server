@@ -66,7 +66,7 @@ constructor(private val charges: ObjChargeManager, private val objRepo: ObjRepos
 
         // Official behavior: `countDialog` is shown as long as the player has at least one of each
         // rune, even if the total is not enough to apply a single charge.
-        val currCharges = charges.getCharges(inventory[invSlot], "varobj.tumeken_charges")
+        val currCharges = charges.getCharges(inventory[invSlot], "varobjbit.tumeken_charges")
         if (currCharges >= MAX_CHARGES) {
             // TODO(content): Correct message when already fully charged.
             mes("Your Tumeken's shadow is fully charged.")
@@ -96,7 +96,7 @@ constructor(private val charges: ObjChargeManager, private val objRepo: ObjRepos
         // Paranoid check: Should always be the case.
         check(inventory[invSlot].isType(obj))
 
-        charges.addCharges(inventory, invSlot, requested, "varobj.tumeken_charges", MAX_CHARGES)
+        charges.addCharges(inventory, invSlot, requested, "varobjbit.tumeken_charges", MAX_CHARGES)
         // Official message: Uses "charges" even when applying a single charge.
         objbox("obj.tumekens_shadow", 400, "You apply $requested charges to your Tumeken's shadow.")
     }
@@ -109,14 +109,14 @@ constructor(private val charges: ObjChargeManager, private val objRepo: ObjRepos
 
     private fun ProtectedAccess.checkCharges(obj: InvObj?) {
         // Official message: "s" is lowercase and always uses "charges."
-        val charges = charges.getCharges(obj, "varobj.tumeken_charges")
+        val charges = charges.getCharges(obj, "varobjbit.tumeken_charges")
         mes("Tumeken's shadow has $charges charges remaining.")
     }
 
     private suspend fun ProtectedAccess.uncharge(inventory: Inventory, invSlot: Int) {
-        val currCharges = charges.getCharges(inventory[invSlot], "varobj.tumeken_charges")
+        val currCharges = charges.getCharges(inventory[invSlot], "varobjbit.tumeken_charges")
         if (currCharges == 0) {
-            charges.removeAllCharges(inventory, invSlot, "varobj.tumeken_charges")
+            charges.removeAllCharges(inventory, invSlot, "varobjbit.tumeken_charges")
             return
         }
 
@@ -152,7 +152,7 @@ constructor(private val charges: ObjChargeManager, private val objRepo: ObjRepos
             return
         }
 
-        val chargesRemoved = charges.removeAllCharges(inv, invSlot, "varobj.tumeken_charges")
+        val chargesRemoved = charges.removeAllCharges(inv, invSlot, "varobjbit.tumeken_charges")
         check(chargesRemoved > 0)
 
         val soulCount = chargesRemoved * SOUL_PER_CHARGE

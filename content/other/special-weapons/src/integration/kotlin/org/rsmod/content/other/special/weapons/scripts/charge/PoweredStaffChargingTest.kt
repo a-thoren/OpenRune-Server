@@ -275,7 +275,7 @@ class PoweredStaffChargingTest {
         fun type(name: String) = PoweredStaffTypes.ALL.single { it.name == name }
 
         const val TRIDENT_SLOT = 0
-        const val CHARGE_VAROBJ = "varobj.charges_16383"
+        const val CHARGE_VAROBJ = "varobjbit.charges_16383"
         const val MAX_CHARGES = 2_500
     }
 }

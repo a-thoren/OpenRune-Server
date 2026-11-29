@@ -120,7 +120,7 @@ class XericTalismanChargesTest {
             inv.filterNotNull { it.id == id(CHARGED) }.sumOf { talisman().charges(it) }
 
     private fun bits(): IntRange =
-        checkNotNull(ServerCacheManager.getVarObj("varobj.charges_16383".asRSCM(RSCMType.VAROBJ)))
+        checkNotNull(ServerCacheManager.getVarObjBit("varobjbit.charges_16383".asRSCM(RSCMType.VAROBJBIT)))
             .bits
 
     private fun id(name: String): Int = name.asRSCM(RSCMType.OBJ)

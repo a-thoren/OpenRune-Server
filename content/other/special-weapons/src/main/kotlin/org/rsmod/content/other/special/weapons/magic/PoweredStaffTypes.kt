@@ -49,9 +49,9 @@ class PoweredStaffType(
 }
 
 object PoweredStaffTypes {
-    const val CHARGES_13_BIT = "varobj.charges_16383"
-    const val CHARGES_15_BIT = "varobj.tumeken_charges"
-    const val CHARGES_16_BIT = "varobj.charges_65535"
+    const val CHARGES_13_BIT = "varobjbit.charges_16383"
+    const val CHARGES_15_BIT = "varobjbit.tumeken_charges"
+    const val CHARGES_16_BIT = "varobjbit.charges_65535"
 
     private const val DEATH_RUNE = "obj.deathrune"
     private const val CHAOS_RUNE = "obj.chaosrune"

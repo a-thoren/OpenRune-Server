@@ -42,7 +42,7 @@ class TumekensShadowWeapons @Inject constructor(private val charges: CombatCharg
         }
 
         private fun ProtectedAccess.cast(target: PathingEntity, attack: CombatAttack.Staff) {
-            val chargeResult = charges.attemptDetractWeapon(player, "varobj.tumeken_charges")
+            val chargeResult = charges.attemptDetractWeapon(player, "varobjbit.tumeken_charges")
             if (chargeResult.isFailure()) {
                 manager.stopCombat(this)
                 return

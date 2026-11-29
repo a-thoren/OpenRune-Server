@@ -221,8 +221,8 @@ constructor(private val charges: ObjChargeManager, private val objRepo: ObjRepos
         const val DEMON_TEAR = "obj.demon_tear"
         const val DEATH_RUNE = "obj.deathrune"
         const val CHAOS_RUNE = "obj.chaosrune"
-        const val CHARGES = "varobj.charges_65535"
-        const val RUNE_MODE = "varobj.ayak_rune_charges"
+        const val CHARGES = "varobjbit.charges_65535"
+        const val RUNE_MODE = "varobjbit.ayak_rune_charges"
         const val MAX_CHARGES = 50_000
         const val DEATH_PER_CHARGE = 2
         const val DISMANTLE_TEARS = 10_000

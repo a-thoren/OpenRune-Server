@@ -42,6 +42,7 @@ enum class RSCMType(val prefix: String) {
     VARCON("varcon"),
     VARN("varn"),
     VAROBJ("varobj"),
+    VAROBJBIT("varobjbit"),
     VARP("varp"),
     WALKTRIGGER("walktrigger");
 

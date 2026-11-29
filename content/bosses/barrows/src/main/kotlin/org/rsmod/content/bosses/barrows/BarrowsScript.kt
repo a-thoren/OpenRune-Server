@@ -359,7 +359,7 @@ constructor(
         const val LOCKPICK = "obj.strange_old_lockpick"
         const val LOCKPICK_FULL = "obj.strange_old_lockpick_full"
         const val LOCKPICK_CHARGES = 50
-        const val CHARGES_VAROBJ = "varobj.charges_16383"
+        const val CHARGES_VAROBJ = "varobjbit.charges_16383"
 
         val GHOMMALS_HILTS =
             listOf(

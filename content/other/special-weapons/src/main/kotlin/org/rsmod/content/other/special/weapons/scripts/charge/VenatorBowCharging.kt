@@ -40,7 +40,7 @@ constructor(private val charges: ObjChargeManager, private val objRepo: ObjRepos
             return
         }
 
-        val currCharges = charges.getCharges(inventory[invSlot], "varobj.venator_bow_charges")
+        val currCharges = charges.getCharges(inventory[invSlot], "varobjbit.venator_bow_charges")
         if (currCharges >= MAX_CHARGES) {
             mes("Your Venator bow is fully charged.")
             return
@@ -58,7 +58,7 @@ constructor(private val charges: ObjChargeManager, private val objRepo: ObjRepos
             return
         }
 
-        charges.addCharges(inventory, invSlot, requested, "varobj.venator_bow_charges", MAX_CHARGES)
+        charges.addCharges(inventory, invSlot, requested, "varobjbit.venator_bow_charges", MAX_CHARGES)
         objbox(
             "obj.venator_bow",
             400,
@@ -67,14 +67,14 @@ constructor(private val charges: ObjChargeManager, private val objRepo: ObjRepos
     }
 
     private fun ProtectedAccess.checkCharges(obj: InvObj?) {
-        val charges = charges.getCharges(obj, "varobj.venator_bow_charges")
+        val charges = charges.getCharges(obj, "varobjbit.venator_bow_charges")
         mes("Your Venator bow has $charges charges remaining.")
     }
 
     private suspend fun ProtectedAccess.uncharge(inventory: Inventory, invSlot: Int) {
-        val currCharges = charges.getCharges(inventory[invSlot], "varobj.venator_bow_charges")
+        val currCharges = charges.getCharges(inventory[invSlot], "varobjbit.venator_bow_charges")
         if (currCharges == 0) {
-            charges.removeAllCharges(inventory, invSlot, "varobj.venator_bow_charges")
+            charges.removeAllCharges(inventory, invSlot, "varobjbit.venator_bow_charges")
             return
         }
 
@@ -96,7 +96,7 @@ constructor(private val charges: ObjChargeManager, private val objRepo: ObjRepos
             return
         }
 
-        val chargesRemoved = charges.removeAllCharges(inv, invSlot, "varobj.venator_bow_charges")
+        val chargesRemoved = charges.removeAllCharges(inv, invSlot, "varobjbit.venator_bow_charges")
         check(chargesRemoved > 0)
 
         invAddOrDrop(objRepo, "obj.ancient_essence", chargesRemoved)

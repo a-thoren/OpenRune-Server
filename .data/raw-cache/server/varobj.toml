@@ -1,0 +1,6 @@
+# Base obj vars: one 32-bit value per item, like a varp. Bit ranges inside them are in
+# varobjbit.toml.
+
+# Holds the bit ranges that predate base vars (charges, blowpipe darts, milk type).
+[[varobj]]
+id = "varobj.legacy"

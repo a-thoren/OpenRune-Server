@@ -5,5 +5,5 @@ disguise_idle = 90
 bottomless_milk_types = 64400
 bottomless_milk_names = 64401
 
-[gamevals.varobj]
+[gamevals.varobjbit]
 bottomless_milk_type = 64400
