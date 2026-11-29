@@ -167,10 +167,13 @@ public class Transaction<T>(
             capacity: Int,
         ): TransactionResult {
             val template = this@Transaction.certTemplate(obj)
-            if (template != null && vars > 0) {
+            // `certLookup` holds both directions (unnoted -> noted and noted -> unnoted), so a
+            // template alone does not mean `obj` is noted. Only reject a noted obj with vars, or a
+            // request to note one: vars cannot survive on a stack of notes.
+            if (vars != 0 && template != null && (template.isCert || cert)) {
                 return TransactionResult.VarObjIncorrectlyHasCert
             }
-            if (vars > 0) {
+            if (vars != 0) {
                 return insertIndividual(obj, count, capacity)
             }
             if (template != null && template.isCert) {
@@ -215,7 +218,7 @@ public class Transaction<T>(
                 this[placeholderSlot] = TransactionObj(obj, count)
                 return TransactionResult.Ok(requested = count, completed = count)
             }
-            val previousSlot = indexOf(obj)
+            val previousSlot = indexOfPlain(obj)
             if (previousSlot != null) {
                 val prevCount = this[previousSlot]?.count ?: 0
                 val sumCount = count.toLong() + prevCount
@@ -283,7 +286,7 @@ public class Transaction<T>(
         private fun TransactionInventory<T>.findPlaceholderSlot(obj: Int): Int? {
             val template = this@Transaction.placeholderTemplate(obj)
             return if (template != null && !template.isPlaceholder) {
-                indexOf(template.link)
+                indexOfPlain(template.link)
             } else {
                 null
             }
@@ -297,7 +300,7 @@ public class Transaction<T>(
         public var strictCount: Int = 1,
         private var preferredCount: Int? = null,
         public var strictSlot: Int? = null,
-        private var preferredSlot: Int = 0,
+        private var preferredSlot: Int? = null,
         public var placehold: Boolean = false,
     ) : TransactionQuery {
         public var count: Int
@@ -306,8 +309,12 @@ public class Transaction<T>(
                 preferredCount = value
             }
 
+        /**
+         * Slot to take from first. When it is not set, copies without vars are taken before copies
+         * with vars, so deleting by id doesn't consume an item's vars while a plain copy exists.
+         */
         public var slot: Int
-            get() = preferredSlot
+            get() = preferredSlot ?: 0
             set(value) {
                 preferredSlot = value
             }
@@ -315,7 +322,7 @@ public class Transaction<T>(
         private val isStrictCount: Boolean
             get() = preferredCount == null
 
-        private val solveSlot: Int
+        private val solveSlot: Int?
             get() = strictSlot ?: preferredSlot
 
         override fun result(): TransactionResult {
@@ -344,7 +351,7 @@ public class Transaction<T>(
         }
 
         private fun TransactionInventory<T>.deleteStack(obj: Int, count: Int): TransactionResult {
-            val slot = indexOf(obj, solveSlot)
+            val slot = deletionSlotOf(obj, solveSlot)
             if (slot == null && isStrictCount) {
                 return TransactionResult.ObjNotFound
             } else if (slot == null) {
@@ -360,7 +367,7 @@ public class Transaction<T>(
             if (isStrictCount && removeCount != count) {
                 return TransactionResult.NotEnoughObjCount
             }
-            this[slot] = decrementCount(obj, newCount)
+            this[slot] = decrementCount(this[slot], obj, newCount)
             return TransactionResult.Ok(requested = count, completed = removeCount)
         }
 
@@ -368,7 +375,7 @@ public class Transaction<T>(
             obj: Int,
             count: Int,
         ): TransactionResult {
-            val slots = indexesOf(obj, count, solveSlot)
+            val slots = deletionOrderOf(obj, count, solveSlot)
             if (slots.isEmpty() && isStrictCount) {
                 return TransactionResult.ObjNotFound
             } else if (strictSlot != null && slots.firstOrNull() != strictSlot) {
@@ -383,14 +390,18 @@ public class Transaction<T>(
                     this[slot]
                         ?: return TransactionResult.Exception("Unexpected null obj at slot `$slot`")
                 val newCount = removeObj.count - 1
-                this[slot] = decrementCount(obj, newCount)
+                this[slot] = decrementCount(removeObj, obj, newCount)
             }
             return TransactionResult.Ok(requested = count, completed = slots.size)
         }
 
-        private fun decrementCount(obj: Int, newCount: Int): TransactionObj? {
+        private fun decrementCount(
+            previous: TransactionObj?,
+            obj: Int,
+            newCount: Int,
+        ): TransactionObj? {
             return if (newCount > 0) {
-                TransactionObj(obj, newCount)
+                TransactionObj(obj, newCount, previous?.vars ?: 0)
             } else if (placehold) {
                 val placeholderTemplate = this@Transaction.placeholderTemplate(obj)
                 if (placeholderTemplate != null && !placeholderTemplate.isPlaceholder) {
@@ -435,15 +446,17 @@ public class Transaction<T>(
                 if (count == 1) {
                     1
                 } else if (obj.hasVars) {
-                    min(from.totalVarCount(obj.id), count)
+                    min(from.countVarObj(obj.id), count)
                 } else {
                     min(from.totalCount(obj.id), count)
                 }
             // When obj with var is selected and a count greater than 1 is requested,
-            // we search for all objs of matching id individually so that their vars
-            // can also be copied and transferred appropriately.
+            // we search for every obj of matching id that also has vars, individually,
+            // so that their vars can be copied and transferred appropriately. Copies
+            // without vars are left alone: in a stacking inventory they form a stack
+            // whose count would not fit this per-slot transfer.
             if (count > 1 && obj.hasVars) {
-                val slots = from.indexesOf(obj.id, count, fromSlot, mutableListOf())
+                val slots = from.indexesOfVarObj(obj.id, count, fromSlot)
                 if (slots.isEmpty()) {
                     return TransactionResult.Exception(
                         "`slots` should never be empty at this point."
@@ -554,28 +567,29 @@ public class Transaction<T>(
             return TransactionResult.Ok(requested = count, completed = count)
         }
 
+        /**
+         * How many copies of [obj] **without vars** [count] can be drawn from. Copies with vars
+         * are moved by [multiVarTransfer] instead, and a plain transfer must never delete them in
+         * place of the plain copies it inserted.
+         */
         private fun TransactionInventory<T>.totalCount(obj: Int): Int {
             if (stackNone) {
-                return image.count { it?.id == obj }
+                return countPlain(obj)
             } else if (stackAll) {
-                val index = indexOf(obj) ?: return 0
+                val index = indexOfPlain(obj) ?: return 0
                 return this[index]?.count ?: 0
             }
             val stackable = this@Transaction.stackable(obj)
             if (stackable) {
-                val index = indexOf(obj) ?: return 0
+                val index = indexOfPlain(obj) ?: return 0
                 return this[index]?.count ?: 0
             }
             val certTemplate = this@Transaction.certTemplate(obj)
             if (certTemplate != null && certTemplate.isCert) {
-                val index = indexOf(obj) ?: return 0
+                val index = indexOfPlain(obj) ?: return 0
                 return this[index]?.count ?: 0
             }
-            return image.count { it?.id == obj }
-        }
-
-        private fun TransactionInventory<T>.totalVarCount(obj: Int): Int {
-            return image.count { it?.id == obj }
+            return countPlain(obj)
         }
     }
 

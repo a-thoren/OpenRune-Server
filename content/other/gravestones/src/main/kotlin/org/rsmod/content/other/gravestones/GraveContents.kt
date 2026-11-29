@@ -13,7 +13,9 @@ internal fun storeInGrave(grave: Inventory, items: List<InvObj>, value: (InvObj)
     val stacks = mutableListOf<InvObj>()
     val unheld = mutableListOf<InvObj>()
     for (obj in grave.filterNotNull { true } + items) {
-        val index = stacks.indexOfFirst { it.id == obj.id && it.vars == obj.vars }
+        // An item with vars is unique (charges, rolls), so it always keeps a slot of its own.
+        val index =
+            if (obj.vars != 0) -1 else stacks.indexOfFirst { it.id == obj.id && it.vars == 0 }
         if (index == -1) {
             stacks += obj
             continue

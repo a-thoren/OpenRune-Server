@@ -330,7 +330,10 @@ public fun Transaction<InvObj>.delete(
             this.strictSlot = slot
         } else {
             this.count = count
-            this.slot = slot ?: 0
+            // Left unset, the delete takes copies without vars before copies with vars.
+            if (slot != null) {
+                this.slot = slot
+            }
         }
     }
 }
