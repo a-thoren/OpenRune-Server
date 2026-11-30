@@ -12,6 +12,9 @@ import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.parallel.Execution
 import org.junit.jupiter.api.parallel.ExecutionMode
 import org.junit.jupiter.api.parallel.ResourceLock
+import org.rsmod.game.vars.get
+import org.rsmod.game.vars.legacy
+import org.rsmod.game.vars.legacyObjVars
 
 /** The packed cache holds base varobjs, and every varobjbit points at one. */
 @Execution(ExecutionMode.SAME_THREAD)
@@ -34,6 +37,16 @@ class VarObjCacheTest {
         }
     }
 
+    @Test
+    fun `a saved legacy value loads into its bit ranges and saves back unchanged`() {
+        for (saved in listOf(0, 1, 16383, Int.MAX_VALUE, Int.MIN_VALUE, -1)) {
+            val vars = legacyObjVars(saved)
+            assertEquals(saved, vars.legacy)
+            assertEquals(saved and 0x3FFF, vars["varobjbit.charges_16383"])
+            assertEquals(saved ushr 18, vars["varobjbit.snakeboss_blowpipe_flakes"])
+        }
+    }
+
     private companion object {
         const val LEGACY = "varobj.legacy"
 
@@ -49,6 +62,8 @@ class VarObjCacheTest {
                 "varobjbit.bottomless_milk_type" to 14..15,
                 "varobjbit.charges_65535" to 0..15,
                 "varobjbit.ayak_rune_charges" to 16..16,
+                "varobjbit.crondis_water" to 0..6,
+                "varobjbit.bank_filler" to 0..0,
             )
 
         @JvmStatic

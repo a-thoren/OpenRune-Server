@@ -41,7 +41,7 @@ public fun getInvObj(obj: InvObj): ItemServerType =
 public fun getOrNull(obj: InvObj?): ItemServerType? = if (obj == null) null else getInvObj(obj)
 
 public fun cert(obj: InvObj): InvObj {
-    require(obj.vars == 0) { "Cannot cert obj with vars: $obj" }
+    require(obj.vars.isEmpty()) { "Cannot cert obj with vars: $obj" }
     val type =
         ServerCacheManager.getItem(obj.id)
             ?: throw NoSuchElementException("Type is missing in the map: $${obj.id}.")
@@ -54,7 +54,7 @@ public fun cert(obj: InvObj): InvObj {
 }
 
 public fun uncert(obj: InvObj): InvObj {
-    if (obj.vars != 0) {
+    if (obj.vars.isNotEmpty()) {
         return obj
     }
 

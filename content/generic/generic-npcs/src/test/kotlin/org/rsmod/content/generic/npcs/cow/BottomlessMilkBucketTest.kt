@@ -134,7 +134,7 @@ class BottomlessMilkBucketTest {
         f.finish(choices = listOf(YES))
         assertTrue(f.player.inv[0].isType(EMPTY))
         assertEquals(0, f.uses(0))
-        assertEquals(0, f.player.inv[0]!!.vars)
+        assertTrue(f.player.inv[0]!!.vars.isEmpty())
         f.player.inv[1] = InvObj(MILK)
         f.run { with(f.script) { fill(0, MILK) } }
         f.finish(choices = listOf(YES))

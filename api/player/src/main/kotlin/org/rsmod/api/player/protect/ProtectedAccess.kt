@@ -185,6 +185,7 @@ import org.rsmod.game.vars.VarPlayerStrMap
 import org.rsmod.map.CoordGrid
 import org.rsmod.map.util.Bounds
 import org.rsmod.objtx.TransactionResultList
+import org.rsmod.objvars.ObjVars
 import org.rsmod.routefinder.collision.CollisionFlagMap
 import org.rsmod.routefinder.flag.CollisionFlag
 
@@ -995,7 +996,7 @@ public class ProtectedAccess(
         inv: Inventory,
         type: String,
         count: Int = 1,
-        vars: Int = 0,
+        vars: ObjVars = ObjVars.EMPTY,
         slot: Int? = null,
         strict: Boolean = true,
         cert: Boolean = false,
@@ -1124,7 +1125,7 @@ public class ProtectedAccess(
         replace: String,
         count: Int,
         replacement: String,
-        vars: Int = 0,
+        vars: ObjVars = ObjVars.EMPTY,
         autoCommit: Boolean = true,
     ): TransactionResultList<InvObj> {
         return player.invTransaction(inv, autoCommit) {
@@ -1157,7 +1158,7 @@ public class ProtectedAccess(
         slot: Int,
         count: Int,
         replacement: ItemServerType,
-        vars: Int = 0,
+        vars: ObjVars = ObjVars.EMPTY,
         autoCommit: Boolean = true,
     ): TransactionResultList<InvObj> {
         // The transaction will implicitly fail if the obj is null - no verification is required
@@ -1194,7 +1195,7 @@ public class ProtectedAccess(
         slot: Int,
         count: Int,
         replacement: ItemServerType,
-        vars: Int = 0,
+        vars: ObjVars = ObjVars.EMPTY,
         autoCommit: Boolean = true,
     ): TransactionResultList<InvObj> {
         // The transaction will implicitly fail if the obj is null - no verification is required

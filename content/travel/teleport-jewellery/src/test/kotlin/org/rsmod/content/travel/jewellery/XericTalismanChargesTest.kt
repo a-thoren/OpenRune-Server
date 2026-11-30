@@ -3,6 +3,7 @@ package org.rsmod.content.travel.jewellery
 import dev.openrune.ServerCacheManager
 import dev.openrune.rscm.RSCM.asRSCM
 import dev.openrune.rscm.RSCMType
+import dev.openrune.types.VarObjBitType
 import java.nio.file.Files
 import java.nio.file.Path
 import org.junit.jupiter.api.Assertions.assertEquals
@@ -16,7 +17,8 @@ import org.junit.jupiter.api.parallel.ExecutionMode
 import org.junit.jupiter.api.parallel.ResourceLock
 import org.rsmod.game.inv.InvObj
 import org.rsmod.game.inv.Inventory
-import org.rsmod.utils.bits.withBits
+import org.rsmod.game.vars.with
+import org.rsmod.objvars.ObjVars
 
 @Execution(ExecutionMode.SAME_THREAD)
 @ResourceLock("ServerCacheManager")
@@ -111,17 +113,16 @@ class XericTalismanChargesTest {
         assertEquals(Int.MAX_VALUE - 50, inv[1]?.count)
     }
 
-    private fun talisman() = XericTalismanCharges(CHARGED, INERT, FANG, bits(), 1_000)
+    private fun talisman() = XericTalismanCharges(CHARGED, INERT, FANG, chargeBit(), 1_000)
 
-    private fun charged(count: Int) = InvObj(CHARGED, 1, 0.withBits(bits(), count))
+    private fun charged(count: Int) = InvObj(CHARGED, 1, ObjVars.EMPTY.with(chargeBit(), count))
 
     private fun fangsAndCharges(inv: Inventory): Int =
         inv.filterNotNull { it.id == id(FANG) }.sumOf { it.count } +
             inv.filterNotNull { it.id == id(CHARGED) }.sumOf { talisman().charges(it) }
 
-    private fun bits(): IntRange =
+    private fun chargeBit(): VarObjBitType =
         checkNotNull(ServerCacheManager.getVarObjBit("varobjbit.charges_16383".asRSCM(RSCMType.VAROBJBIT)))
-            .bits
 
     private fun id(name: String): Int = name.asRSCM(RSCMType.OBJ)
 

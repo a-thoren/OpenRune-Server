@@ -36,8 +36,10 @@ class XericTalismanScript @Inject constructor(private val caster: ItemTeleportCa
             chargedName = CHARGED,
             inertName = INERT,
             fangName = FANG,
-            bits = checkNotNull(ServerCacheManager.getVarObjBit(CHARGE_VAR.asRSCM(RSCMType.VAROBJBIT)))
-                .bits,
+            chargeBit =
+                checkNotNull(
+                    ServerCacheManager.getVarObjBit(CHARGE_VAR.asRSCM(RSCMType.VAROBJBIT))
+                ),
             max = MAX_CHARGES,
         )
 

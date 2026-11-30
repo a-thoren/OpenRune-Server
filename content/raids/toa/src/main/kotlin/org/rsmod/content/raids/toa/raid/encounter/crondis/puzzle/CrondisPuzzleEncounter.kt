@@ -220,7 +220,7 @@ class CrondisPuzzleEncounter(
 
     internal fun spillWater(player: Player) {
         val slot = player.containerSlot() ?: return
-        val water = player.inv[slot]?.vars ?: return
+        val water = player.containerWater()
         if (water <= 0) return
         val left =
             if (deps.random.randomBoolean(SMALL_SPILL_CHANCE)) {
@@ -235,7 +235,7 @@ class CrondisPuzzleEncounter(
 
     internal fun biteWater(player: Player) {
         val slot = player.containerSlot() ?: return
-        val water = player.inv[slot]?.vars ?: return
+        val water = player.containerWater()
         if (water <= 0) return
         val left = if (water < BITE_LOW_WATER) water - BITE_LOW_LOSS else (water + 1) / 2
         player.setContainerWater(slot, left.coerceAtLeast(0))

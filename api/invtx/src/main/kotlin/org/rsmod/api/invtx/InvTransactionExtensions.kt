@@ -16,6 +16,7 @@ import org.rsmod.objtx.Transaction
 import org.rsmod.objtx.TransactionInventory
 import org.rsmod.objtx.TransactionResult
 import org.rsmod.objtx.TransactionResultList
+import org.rsmod.objvars.ObjVars
 
 public fun Player.invAddOrDrop(
     repo: ObjRepository,
@@ -75,7 +76,7 @@ public fun Player.invAdd(
     inv: Inventory,
     obj: Int,
     count: Int,
-    vars: Int = 0,
+    vars: ObjVars = ObjVars.EMPTY,
     slot: Int? = null,
     strict: Boolean = true,
     cert: Boolean = false,
@@ -104,7 +105,7 @@ public fun Player.invAdd(
     inv: Inventory,
     type: String,
     count: Int = 1,
-    vars: Int = 0,
+    vars: ObjVars = ObjVars.EMPTY,
     slot: Int? = null,
     strict: Boolean = true,
     cert: Boolean = false,
@@ -141,7 +142,7 @@ public fun Transaction<InvObj>.add(
     inv: TransactionInventory<InvObj>,
     obj: Int,
     count: Int,
-    vars: Int = 0,
+    vars: ObjVars = ObjVars.EMPTY,
     slot: Int? = null,
     strict: Boolean = true,
     cert: Boolean = false,

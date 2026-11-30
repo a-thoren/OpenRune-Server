@@ -2,6 +2,7 @@ package org.rsmod.objtx
 
 import kotlin.math.max
 import kotlin.math.min
+import org.rsmod.objvars.ObjVars
 
 @DslMarker private annotation class TransactionBuilder
 
@@ -100,7 +101,7 @@ public class Transaction<T>(
         public var strictSlot: Int? = null,
         private var preferredSlot: Int = 0,
         public var capacity: Int? = null,
-        public var vars: Int = 0,
+        public var vars: ObjVars = ObjVars.EMPTY,
         public var cert: Boolean = false,
         public var uncert: Boolean = false,
         public var transform: Boolean = false,
@@ -170,10 +171,10 @@ public class Transaction<T>(
             // `certLookup` holds both directions (unnoted -> noted and noted -> unnoted), so a
             // template alone does not mean `obj` is noted. Only reject a noted obj with vars, or a
             // request to note one: vars cannot survive on a stack of notes.
-            if (vars != 0 && template != null && (template.isCert || cert)) {
+            if (vars.isNotEmpty() && template != null && (template.isCert || cert)) {
                 return TransactionResult.VarObjIncorrectlyHasCert
             }
-            if (vars != 0) {
+            if (vars.isNotEmpty()) {
                 return insertIndividual(obj, count, capacity)
             }
             if (template != null && template.isCert) {
@@ -401,7 +402,7 @@ public class Transaction<T>(
             newCount: Int,
         ): TransactionObj? {
             return if (newCount > 0) {
-                TransactionObj(obj, newCount, previous?.vars ?: 0)
+                TransactionObj(obj, newCount, previous?.vars ?: ObjVars.EMPTY)
             } else if (placehold) {
                 val placeholderTemplate = this@Transaction.placeholderTemplate(obj)
                 if (placeholderTemplate != null && !placeholderTemplate.isPlaceholder) {

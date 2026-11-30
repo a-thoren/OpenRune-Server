@@ -88,13 +88,13 @@ constructor(
             mes("You do not have enough space to pick this up.")
             return
         }
-        if (invAdd(inv, InvObj(CrondisObjs.CONTAINER, 1, vars = 0)).failure) return
+        if (invAdd(inv, InvObj(CrondisObjs.CONTAINER)).failure) return
         soundSynth(CrondisSynths.TAKE)
         anim(CrondisSeqs.PICKUP)
     }
 
     private fun ProtectedAccess.checkContainer(obj: InvObj) {
-        mes("Your water container is at ${obj.vars}% capacity.")
+        mes("Your water container is at ${obj.containerWater}% capacity.")
     }
 
     private suspend fun ProtectedAccess.emptyContainer() {
@@ -128,7 +128,7 @@ constructor(
             mes("You don't have anything to fill.")
             return
         }
-        if ((inv[slot]?.vars ?: 0) >= CONTAINER_FULL) {
+        if (player.containerWater() >= CONTAINER_FULL) {
             mes("Your container is full.")
             return
         }
@@ -158,7 +158,7 @@ constructor(
     private suspend fun ProtectedAccess.waterPalm() {
         val room = room ?: return
         val slot = player.containerSlot()
-        val water = slot?.let { inv[it]?.vars } ?: 0
+        val water = player.containerWater()
         if (slot == null || water < 1) {
             mes("You have nothing to water the palm with.")
             return

@@ -8,6 +8,8 @@ import org.rsmod.api.account.character.CharacterMetadataList
 import org.rsmod.api.account.persistence.GamePersistenceRscmKeys
 import org.rsmod.api.db.DatabaseConnection
 import org.rsmod.game.entity.Player
+import org.rsmod.game.vars.legacy
+import org.rsmod.game.vars.legacyObjVars
 
 private typealias CharacterInventory = CharacterInventoryData.Inventory
 
@@ -58,7 +60,7 @@ constructor(private val applier: CharacterInventoryApplier) : CharacterDataStage
                     val slot = resultSet.getInt("slot")
                     val objKey = GamePersistenceRscmKeys.decodeObjKey(resultSet.getString("obj"))
                     val count = resultSet.getInt("count")
-                    val vars = resultSet.getInt("vars")
+                    val vars = legacyObjVars(resultSet.getInt("vars"))
 
                     val inventory = rowInventories.getValue("$cid|$invDb")
                     inventory.objs[slot] = CharacterObj(objKey, count, vars)
@@ -162,7 +164,7 @@ constructor(private val applier: CharacterInventoryApplier) : CharacterDataStage
                             upsert.setInt(3, i)
                             upsert.setString(4, obj.objKey)
                             upsert.setInt(5, obj.count)
-                            upsert.setInt(6, obj.vars)
+                            upsert.setInt(6, obj.vars.legacy)
                             upsert.addBatch()
                         }
                     }

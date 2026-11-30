@@ -59,8 +59,10 @@ import org.rsmod.game.type.getOrNull
 import org.rsmod.game.type.placeholder
 import org.rsmod.game.type.uncert
 import org.rsmod.game.type.untransform
+import org.rsmod.game.vars.with
 import org.rsmod.objtx.TransactionResult
 import org.rsmod.objtx.isOk
+import org.rsmod.objvars.ObjVars
 import org.rsmod.plugin.scripts.PluginScript
 import org.rsmod.plugin.scripts.ScriptContext
 
@@ -1210,7 +1212,8 @@ constructor(
             }
             if (bank[slot] == null) {
                 // Give the filler vars to avoid any sort of merging through later transactions.
-                val filler = InvObj("obj.bank_filler", vars = 1)
+                val fillerVars = ObjVars.EMPTY.with("varobjbit.bank_filler", 1)
+                val filler = InvObj("obj.bank_filler", vars = fillerVars)
                 bank[slot] = filler
                 completed++
             }

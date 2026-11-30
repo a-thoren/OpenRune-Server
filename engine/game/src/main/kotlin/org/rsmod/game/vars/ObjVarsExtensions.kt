@@ -2,6 +2,9 @@
 
 package org.rsmod.game.vars
 
+import dev.openrune.ServerCacheManager
+import dev.openrune.rscm.RSCM.asRSCM
+import dev.openrune.rscm.RSCMType
 import dev.openrune.types.VarObjBitType
 import dev.openrune.types.VarObjType
 import org.rsmod.objvars.ObjVars
@@ -9,6 +12,19 @@ import org.rsmod.objvars.UncheckedVarObj
 import org.rsmod.utils.bits.bitMask
 import org.rsmod.utils.bits.getBits
 import org.rsmod.utils.bits.withBits
+
+private const val LEGACY_VAROBJ = "varobj.legacy"
+
+/** The single 32-bit value that `inventory_objs.vars` stores for an obj. */
+public val ObjVars.legacy: Int
+    get() = if (isEmpty()) 0 else get(LEGACY_VAROBJ.asRSCM(RSCMType.VAROBJ))
+
+public fun legacyObjVars(value: Int): ObjVars =
+    if (value == 0) {
+        ObjVars.EMPTY
+    } else {
+        ObjVars.EMPTY.with(LEGACY_VAROBJ.asRSCM(RSCMType.VAROBJ), value)
+    }
 
 public operator fun ObjVars.get(varobj: VarObjType): Int = get(varobj.id)
 
@@ -26,6 +42,17 @@ public fun ObjVars.with(varobjbit: VarObjBitType, value: Int): ObjVars {
 }
 
 public fun ObjVars.without(varobjbit: VarObjBitType): ObjVars = with(varobjbit, 0)
+
+public operator fun ObjVars.get(varobjbit: String): Int = get(varObjBitType(varobjbit))
+
+public fun ObjVars.with(varobjbit: String, value: Int): ObjVars =
+    with(varObjBitType(varobjbit), value)
+
+public fun ObjVars.without(varobjbit: String): ObjVars = without(varObjBitType(varobjbit))
+
+private fun varObjBitType(varobjbit: String): VarObjBitType =
+    ServerCacheManager.getVarObjBit(varobjbit.asRSCM(RSCMType.VAROBJBIT))
+        ?: error("Unable to find varobjbit: $varobjbit")
 
 private fun assertVarObjBitBounds(varobjbit: VarObjBitType, value: Int) {
     val maxValue = varobjbit.bits.bitMask

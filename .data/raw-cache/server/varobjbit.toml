@@ -57,3 +57,15 @@ id = "varobjbit.ayak_rune_charges"
 varobj = "varobj.legacy"
 startBit = 16
 endBit = 16
+
+[[varobjbit]]
+id = "varobjbit.crondis_water"
+varobj = "varobj.legacy"
+startBit = 0
+endBit = 6
+
+[[varobjbit]]
+id = "varobjbit.bank_filler"
+varobj = "varobj.legacy"
+startBit = 0
+endBit = 0

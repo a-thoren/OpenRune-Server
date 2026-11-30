@@ -41,6 +41,7 @@ import org.rsmod.game.entity.Player
 import org.rsmod.game.hit.HitType
 import org.rsmod.game.inv.isType
 import org.rsmod.game.loc.BoundLocInfo
+import org.rsmod.game.vars.with
 import org.rsmod.map.CoordGrid
 import org.rsmod.plugin.scripts.PluginScript
 import org.rsmod.plugin.scripts.ScriptContext
@@ -212,7 +213,7 @@ constructor(
             mes("Your Strange old lockpick crumbles to dust.")
         } else {
             val used = ServerCacheManager.getItem(LOCKPICK.asRSCM(RSCMType.OBJ)) ?: return true
-            invReplaceSlot(inv, slot, 1, used, vars = remaining)
+            invReplaceSlot(inv, slot, 1, used, vars = obj.vars.with(CHARGES_VAROBJ, remaining))
         }
         return true
     }

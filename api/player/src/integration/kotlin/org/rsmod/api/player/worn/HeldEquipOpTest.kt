@@ -13,6 +13,7 @@ import org.rsmod.api.player.righthand
 import org.rsmod.api.testing.GameTestState
 import org.rsmod.events.EventBus
 import org.rsmod.game.inv.InvObj
+import org.rsmod.game.vars.legacyObjVars
 
 /* Obj transaction system is not thread-safe. */
 @Execution(ExecutionMode.SAME_THREAD)
@@ -36,7 +37,7 @@ class HeldEquipOpTest {
     @Test
     fun GameTestState.`equip standard obj into occupied wearpos`() = runBasicGameTest {
         withPlayerInit {
-            righthand = InvObj("obj.crystal_axe", vars = 32)
+            righthand = InvObj("obj.crystal_axe", vars = legacyObjVars(32))
             inv[4] = InvObj("obj.rune_axe")
 
             setMaxLevels(this)
@@ -47,14 +48,14 @@ class HeldEquipOpTest {
             assertEquals(Wearpos.RightHand, result.equipWearpos)
             assertEquals(emptyList<Wearpos>(), result.unequipWearpos)
             assertEquals(InvObj("obj.rune_axe"), righthand)
-            assertEquals(InvObj("obj.crystal_axe", vars = 32), inv[4])
+            assertEquals(InvObj("obj.crystal_axe", vars = legacyObjVars(32)), inv[4])
         }
     }
 
     @Test
     fun GameTestState.`equip standard obj into occupied wearpos and full inv`() = runBasicGameTest {
         withPlayerInit {
-            righthand = InvObj("obj.crystal_axe", vars = 32)
+            righthand = InvObj("obj.crystal_axe", vars = legacyObjVars(32))
             repeat(inv.size) { inv[it] = InvObj("obj.beer") }
             inv[4] = InvObj("obj.rune_axe")
 
@@ -66,7 +67,7 @@ class HeldEquipOpTest {
             assertEquals(Wearpos.RightHand, result.equipWearpos)
             assertEquals(emptyList<Wearpos>(), result.unequipWearpos)
             assertEquals(InvObj("obj.rune_axe"), righthand)
-            assertEquals(InvObj("obj.crystal_axe", vars = 32), inv[4])
+            assertEquals(InvObj("obj.crystal_axe", vars = legacyObjVars(32)), inv[4])
         }
     }
 
@@ -163,7 +164,7 @@ class HeldEquipOpTest {
         runBasicGameTest {
             withPlayerInit {
                 righthand = InvObj("obj.abyssal_whip")
-                lefthand = InvObj("obj.crystal_shield", vars = 24)
+                lefthand = InvObj("obj.crystal_shield", vars = legacyObjVars(24))
                 inv[4] = InvObj("obj.dragon_claws")
 
                 setMaxLevels(this)
@@ -175,7 +176,7 @@ class HeldEquipOpTest {
                 assertEquals(listOf(Wearpos.LeftHand), result.unequipWearpos)
                 assertEquals(InvObj("obj.dragon_claws"), righthand)
                 assertEquals(InvObj("obj.abyssal_whip"), inv[4])
-                assertEquals(InvObj("obj.crystal_shield", vars = 24), inv[0])
+                assertEquals(InvObj("obj.crystal_shield", vars = legacyObjVars(24)), inv[0])
             }
         }
 
@@ -184,7 +185,7 @@ class HeldEquipOpTest {
         runBasicGameTest {
             withPlayerInit {
                 righthand = InvObj("obj.abyssal_whip")
-                lefthand = InvObj("obj.crystal_shield", vars = 24)
+                lefthand = InvObj("obj.crystal_shield", vars = legacyObjVars(24))
                 repeat(inv.size) { inv[it] = InvObj("obj.beer") }
                 inv[4] = InvObj("obj.dragon_claws")
 
@@ -195,7 +196,7 @@ class HeldEquipOpTest {
                 assertInstanceOf<HeldEquipResult.Fail.NotEnoughInvSpace>(result)
                 assertEquals(InvObj("obj.dragon_claws"), inv[4])
                 assertEquals(InvObj("obj.abyssal_whip"), righthand)
-                assertEquals(InvObj("obj.crystal_shield", vars = 24), lefthand)
+                assertEquals(InvObj("obj.crystal_shield", vars = legacyObjVars(24)), lefthand)
             }
         }
 
@@ -204,7 +205,7 @@ class HeldEquipOpTest {
         runBasicGameTest {
             withPlayerInit {
                 righthand = InvObj("obj.abyssal_whip")
-                lefthand = InvObj("obj.crystal_shield", vars = 24)
+                lefthand = InvObj("obj.crystal_shield", vars = legacyObjVars(24))
                 repeat(inv.size) { inv[it] = InvObj("obj.beer") }
                 inv[4] = InvObj("obj.dragon_claws")
                 inv[3] = null
@@ -218,7 +219,7 @@ class HeldEquipOpTest {
                 assertEquals(listOf(Wearpos.LeftHand), result.unequipWearpos)
                 assertEquals(InvObj("obj.dragon_claws"), righthand)
                 assertEquals(InvObj("obj.abyssal_whip"), inv[4])
-                assertEquals(InvObj("obj.crystal_shield", vars = 24), inv[3])
+                assertEquals(InvObj("obj.crystal_shield", vars = legacyObjVars(24)), inv[3])
             }
         }
 }

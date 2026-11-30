@@ -7,6 +7,8 @@ import org.junit.jupiter.api.Test
 import org.rsmod.objtx.TransactionInventory.AlwaysStack
 import org.rsmod.objtx.TransactionInventory.NormalStack
 import org.rsmod.objtx.TransactionInventory.StackType
+import org.rsmod.objvars.ObjVars
+import org.rsmod.objvars.UncheckedVarObj
 
 /**
  * Items with vars (charges, rolls) are unique. Stacking, deleting by id and multi-item moves must
@@ -26,7 +28,7 @@ class VarAwareStackingTest {
         }
         assertTrue(results.success, results.toString())
         assertEquals(TransactionObj(WHIP, 1, VARS), bank[0])
-        assertEquals(TransactionObj(WHIP, 1, 0), bank[1])
+        assertEquals(TransactionObj(WHIP, 1), bank[1])
     }
 
     @Test
@@ -42,7 +44,7 @@ class VarAwareStackingTest {
         }
         assertTrue(results.success, results.toString())
         assertEquals(TransactionObj(WHIP, 1, VARS), bank[0])
-        assertEquals(TransactionObj(WHIP, 5, 0), bank[1])
+        assertEquals(TransactionObj(WHIP, 5), bank[1])
         assertNull(bank[2])
     }
 
@@ -58,7 +60,7 @@ class VarAwareStackingTest {
             }
         }
         assertTrue(results.success, results.toString())
-        assertEquals(TransactionObj(WHIP, 4, 0), bank[0])
+        assertEquals(TransactionObj(WHIP, 4), bank[0])
         assertEquals(TransactionObj(WHIP, 1, VARS), bank[1])
     }
 
@@ -75,7 +77,7 @@ class VarAwareStackingTest {
         }
         assertTrue(results.success, results.toString())
         assertEquals(TransactionObj(WHIP, 1, VARS), bank[0])
-        assertEquals(TransactionObj(WHIP, 3, 0), bank[1])
+        assertEquals(TransactionObj(WHIP, 3), bank[1])
     }
 
     @Test
@@ -86,7 +88,7 @@ class VarAwareStackingTest {
                 4,
                 TransactionObj(WHIP, 1, VARS),
                 TransactionObj(WHIP),
-                TransactionObj(WHIP, 1, VARS + 1),
+                TransactionObj(WHIP, 1, OTHER_VARS),
                 TransactionObj(WHIP),
             )
         val results = transaction {
@@ -100,7 +102,7 @@ class VarAwareStackingTest {
         assertTrue(results.success, results.toString())
         assertEquals(TransactionObj(WHIP, 1, VARS), inv[0])
         assertNull(inv[1])
-        assertEquals(TransactionObj(WHIP, 1, VARS + 1), inv[2])
+        assertEquals(TransactionObj(WHIP, 1, OTHER_VARS), inv[2])
         assertNull(inv[3])
     }
 
@@ -155,7 +157,7 @@ class VarAwareStackingTest {
 
     @Test
     fun `only bit 31 set counts as having vars`() {
-        val signBit = Int.MIN_VALUE
+        val signBit = vars(Int.MIN_VALUE)
         assertTrue(TransactionObj(WHIP, vars = signBit).hasVars)
 
         val bank = inv(AlwaysStack, 4, TransactionObj(WHIP, 2))
@@ -168,7 +170,7 @@ class VarAwareStackingTest {
             }
         }
         assertTrue(results.success, results.toString())
-        assertEquals(TransactionObj(WHIP, 2, 0), bank[0])
+        assertEquals(TransactionObj(WHIP, 2), bank[0])
         assertEquals(TransactionObj(WHIP, 1, signBit), bank[1])
     }
 
@@ -180,7 +182,7 @@ class VarAwareStackingTest {
             insert {
                 into = invTx
                 obj = WHIP
-                vars = Int.MIN_VALUE
+                vars = vars(Int.MIN_VALUE)
                 cert = true
             }
         }
@@ -195,7 +197,7 @@ class VarAwareStackingTest {
                 8,
                 TransactionObj(WHIP, 1, VARS),
                 TransactionObj(WHIP, 50),
-                TransactionObj(WHIP, 1, VARS + 1),
+                TransactionObj(WHIP, 1, OTHER_VARS),
             )
         val inv = inv(NormalStack, 4)
         val results = transaction {
@@ -210,10 +212,10 @@ class VarAwareStackingTest {
         }
         assertTrue(results.success, results.toString())
         assertNull(bank[0])
-        assertEquals(TransactionObj(WHIP, 50, 0), bank[1])
+        assertEquals(TransactionObj(WHIP, 50), bank[1])
         assertNull(bank[2])
         assertEquals(
-            setOf(TransactionObj(WHIP, 1, VARS), TransactionObj(WHIP, 1, VARS + 1)),
+            setOf(TransactionObj(WHIP, 1, VARS), TransactionObj(WHIP, 1, OTHER_VARS)),
             inv.filterNotNull().toSet(),
         )
     }
@@ -225,8 +227,8 @@ class VarAwareStackingTest {
                 NormalStack,
                 4,
                 TransactionObj(WHIP, 1, VARS),
-                TransactionObj(WHIP, 1, VARS + 1),
-                TransactionObj(WHIP, 1, VARS + 2),
+                TransactionObj(WHIP, 1, OTHER_VARS),
+                TransactionObj(WHIP, 1, THIRD_VARS),
             )
         val bank = inv(AlwaysStack, 8, TransactionObj(WHIP, 7))
         val results = transaction {
@@ -241,12 +243,12 @@ class VarAwareStackingTest {
         }
         assertTrue(results.success, results.toString())
         assertTrue(inv.all { it == null })
-        assertEquals(TransactionObj(WHIP, 7, 0), bank[0])
+        assertEquals(TransactionObj(WHIP, 7), bank[0])
         assertEquals(
             setOf(
                 TransactionObj(WHIP, 1, VARS),
-                TransactionObj(WHIP, 1, VARS + 1),
-                TransactionObj(WHIP, 1, VARS + 2),
+                TransactionObj(WHIP, 1, OTHER_VARS),
+                TransactionObj(WHIP, 1, THIRD_VARS),
             ),
             bank.filterNotNull().filter { it.hasVars }.toSet(),
         )
@@ -277,7 +279,7 @@ class VarAwareStackingTest {
         assertNull(inv[0])
         assertEquals(TransactionObj(WHIP, 1, VARS), inv[1])
         assertNull(inv[2])
-        assertEquals(TransactionObj(WHIP, 2, 0), bank[0])
+        assertEquals(TransactionObj(WHIP, 2), bank[0])
         assertNull(bank[1])
     }
 
@@ -345,6 +347,11 @@ class VarAwareStackingTest {
         const val WHIP = 4151
         const val CERT_WHIP = 4152
         const val CERT_TEMPLATE = 799
-        const val VARS = 0x1234
+        val VARS = vars(0x1234)
+        val OTHER_VARS = vars(0x1235)
+        val THIRD_VARS = vars(0x1236)
+
+        @OptIn(UncheckedVarObj::class)
+        fun vars(value: Int): ObjVars = ObjVars.EMPTY.with(0, value)
     }
 }

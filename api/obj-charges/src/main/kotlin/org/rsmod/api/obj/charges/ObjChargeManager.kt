@@ -12,14 +12,15 @@ import org.rsmod.game.entity.Player
 import org.rsmod.game.inv.InvObj
 import org.rsmod.game.inv.Inventory
 import org.rsmod.game.type.getInvObj
+import org.rsmod.game.vars.get
+import org.rsmod.game.vars.with
+import org.rsmod.game.vars.without
 import org.rsmod.utils.bits.bitMask
-import org.rsmod.utils.bits.getBits
-import org.rsmod.utils.bits.withBits
 
 public class ObjChargeManager {
     public fun getCharges(obj: InvObj?, internal: String): Int {
         val varobj = ServerCacheManager.getVarObjBit(internal.asRSCM(RSCMType.VAROBJBIT)) ?: error("Unable to find varobj: $internal")
-        return obj?.vars?.getBits(varobj.bits) ?: 0
+        return obj?.vars?.get(varobj) ?: 0
     }
 
     /**
@@ -33,7 +34,7 @@ public class ObjChargeManager {
             "`value` ($value) must be within range [0..${varobj.bits.bitMask}]. (var=$varobj)"
         }
         val obj = inventory[slot] ?: return
-        inventory[slot] = obj.copy(vars = obj.vars.withBits(varobj.bits, value))
+        inventory[slot] = obj.copy(vars = obj.vars.with(varobj, value))
     }
 
     /**
@@ -72,7 +73,7 @@ public class ObjChargeManager {
         if (curr == total) {
             return Charge.Failure.AlreadyFullCharges
         }
-        val updatedVar = obj.vars.withBits(varobj.bits, total)
+        val updatedVar = obj.vars.with(varobj, total)
         val added = total - curr
 
         if (curr == 0) {
@@ -125,7 +126,7 @@ public class ObjChargeManager {
 
         val varobj = ServerCacheManager.getVarObjBit(internal.asRSCM(RSCMType.VAROBJBIT)) ?: error("Unable to find varobj: $internal")
 
-        val currentCharges = obj.vars.getBits(varobj.bits)
+        val currentCharges = obj.vars[varobj]
         if (currentCharges < decrement) {
             if (currentCharges == 0) {
                 player.worn[wearpos.slot] = InvObj(uncharged, vars = obj.vars)
@@ -134,7 +135,7 @@ public class ObjChargeManager {
         }
 
         val decrementedCharges = currentCharges - decrement
-        val decrementedPackedVars = obj.vars.withBits(varobj.bits, decrementedCharges)
+        val decrementedPackedVars = obj.vars.with(varobj, decrementedCharges)
 
         if (decrementedCharges == 0) {
             player.worn[wearpos.slot] = InvObj(uncharged, vars = decrementedPackedVars)
@@ -174,9 +175,9 @@ public class ObjChargeManager {
             throw IllegalStateException(message)
         }
 
-        val previousCharges = obj.vars.getBits(varobj.bits)
+        val previousCharges = obj.vars[varobj]
 
-        val resetVarValue = obj.vars.withBits(varobj.bits, 0)
+        val resetVarValue = obj.vars.without(varobj)
         inventory[slot] = InvObj(uncharged, vars = resetVarValue)
 
         return previousCharges

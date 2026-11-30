@@ -621,7 +621,7 @@ constructor(
         for (slot in office.indices) {
             val obj = office[slot] ?: continue
             val type = getInvObj(obj)
-            if (type.isStackable && obj.vars == 0) {
+            if (type.isStackable && obj.vars.isEmpty()) {
                 val held = stacked.getOrPut(obj.id) { inv.count(type.internalName) }
                 val taking = minOf(obj.count, Int.MAX_VALUE - held)
                 if (taking <= 0 || held == 0 && free == 0) continue
@@ -664,7 +664,7 @@ constructor(
     private fun ProtectedAccess.spaceFor(slot: Int, count: Int): Int {
         val obj = player.deathOffice[slot] ?: return 0
         val type = getInvObj(obj)
-        if (type.isStackable && obj.vars == 0) {
+        if (type.isStackable && obj.vars.isEmpty()) {
             val held = inv.count(type.internalName)
             return if (held > 0 || inv.freeSpace() > 0) minOf(count, Int.MAX_VALUE - held) else 0
         }

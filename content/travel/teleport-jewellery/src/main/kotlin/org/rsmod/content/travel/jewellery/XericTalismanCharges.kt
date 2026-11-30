@@ -2,16 +2,18 @@ package org.rsmod.content.travel.jewellery
 
 import dev.openrune.rscm.RSCM.asRSCM
 import dev.openrune.rscm.RSCMType
+import dev.openrune.types.VarObjBitType
 import org.rsmod.game.inv.InvObj
 import org.rsmod.game.inv.Inventory
-import org.rsmod.utils.bits.getBits
-import org.rsmod.utils.bits.withBits
+import org.rsmod.game.vars.get
+import org.rsmod.game.vars.with
+import org.rsmod.game.vars.without
 
 internal class XericTalismanCharges(
     private val chargedName: String,
     private val inertName: String,
     private val fangName: String,
-    private val bits: IntRange,
+    private val chargeBit: VarObjBitType,
     private val max: Int,
 ) {
     private val charged = chargedName.asRSCM(RSCMType.OBJ)
@@ -19,7 +21,7 @@ internal class XericTalismanCharges(
     private val fang = fangName.asRSCM(RSCMType.OBJ)
 
     fun charges(obj: InvObj?): Int =
-        if (obj == null || obj.id != charged) 0 else obj.vars.getBits(bits)
+        if (obj == null || obj.id != charged) 0 else obj.vars[chargeBit]
 
     fun charge(inv: Inventory, slot: Int): ChargeResult {
         val talisman = inv[slot]
@@ -38,7 +40,7 @@ internal class XericTalismanCharges(
         val added = minOf(fangs, max - current)
         val total = current + added
         inv[fangSlot] = if (added == fangs) null else InvObj(fangName, fangs - added)
-        inv[slot] = InvObj(chargedName, 1, talisman.vars.withBits(bits, total))
+        inv[slot] = InvObj(chargedName, 1, talisman.vars.with(chargeBit, total))
         return ChargeResult.Charged(total)
     }
 
@@ -61,7 +63,7 @@ internal class XericTalismanCharges(
             return UnchargeResult.NoSpace
         }
         inv[target] = InvObj(fangName, held + count)
-        inv[slot] = InvObj(inertName, 1, talisman.vars.withBits(bits, 0))
+        inv[slot] = InvObj(inertName, 1, talisman.vars.without(chargeBit))
         return UnchargeResult.Uncharged(count)
     }
 
@@ -77,9 +79,9 @@ internal class XericTalismanCharges(
         val left = count - 1
         inv[slot] =
             if (left == 0) {
-                InvObj(inertName, 1, talisman.vars.withBits(bits, 0))
+                InvObj(inertName, 1, talisman.vars.without(chargeBit))
             } else {
-                talisman.copy(vars = talisman.vars.withBits(bits, left))
+                talisman.copy(vars = talisman.vars.with(chargeBit, left))
             }
         return left
     }

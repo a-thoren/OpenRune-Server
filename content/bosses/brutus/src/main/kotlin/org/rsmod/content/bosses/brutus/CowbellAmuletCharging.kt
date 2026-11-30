@@ -17,9 +17,10 @@ import org.rsmod.api.script.onOpHeldU
 import org.rsmod.api.script.onOpWorn4
 import org.rsmod.game.inv.InvObj
 import org.rsmod.game.inv.isType
+import org.rsmod.game.vars.with
+import org.rsmod.game.vars.without
 import org.rsmod.plugin.scripts.PluginScript
 import org.rsmod.plugin.scripts.ScriptContext
-import org.rsmod.utils.bits.withBits
 
 class CowbellAmuletCharging @Inject constructor(private val charges: ObjChargeManager) :
     PluginScript() {
@@ -101,12 +102,16 @@ class CowbellAmuletCharging @Inject constructor(private val charges: ObjChargeMa
         private const val CHARGE_SYNTH = "synth.crystal_armour_4"
         private const val UNCHARGE_SYNTH = "synth.crystal_armour_5"
 
-        private val chargeBits by lazy {
-            checkNotNull(ServerCacheManager.getVarObjBit(CHARGES.asRSCM(RSCMType.VAROBJBIT))).bits
+        private val chargeBit by lazy {
+            checkNotNull(ServerCacheManager.getVarObjBit(CHARGES.asRSCM(RSCMType.VAROBJBIT)))
         }
 
         fun afterTeleport(amulet: InvObj, left: Int): InvObj =
-            if (left <= 0) InvObj(EMPTY) else amulet.copy(vars = amulet.vars.withBits(chargeBits, left))
+            if (left <= 0) {
+                InvObj(EMPTY, vars = amulet.vars.without(chargeBit))
+            } else {
+                amulet.copy(vars = amulet.vars.with(chargeBit, left))
+            }
 
         fun plural(count: Int): String = if (count == 1) "1 charge" else "${number(count)} charges"
 

@@ -7,22 +7,23 @@ import dev.openrune.rscm.RSCMType
 import dev.openrune.types.ItemServerType
 import dev.openrune.types.util.UncheckedType
 import kotlin.contracts.contract
+import org.rsmod.objvars.ObjVars
 
 public data class InvObj
 @UncheckedType("Use the `ItemServerType` constructor instead for type-safety consistency.")
-constructor(public val id: Int, public val count: Int, public val vars: Int = 0) {
+constructor(public val id: Int, public val count: Int, public val vars: ObjVars = ObjVars.EMPTY) {
     public constructor(copy: InvObj) : this(copy.id, copy.count, copy.vars)
 
     public constructor(
         type: ItemServerType,
         count: Int = 1,
-        vars: Int = 0,
+        vars: ObjVars = ObjVars.EMPTY,
     ) : this(type.id, count, vars)
 
     public constructor(
         type: String,
         count: Int = 1,
-        vars: Int = 0,
+        vars: ObjVars = ObjVars.EMPTY,
     ) : this(type.asRSCM(RSCMType.OBJ), count, vars)
 }
 

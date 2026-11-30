@@ -156,7 +156,7 @@ class FarmingSaplingsTest {
         assertEquals(chain.wet.id, player.inv[1]?.id)
         FarmingSaplings.grow(player, NOW + 300_000)
         assertEquals(chain.sapling.id, player.inv[1]?.id)
-        assertEquals(0, player.inv[1]?.vars)
+        assertTrue(player.inv[1]!!.vars.isEmpty())
         assertFalse(FarmingSaplings.water(player, 1, "obj.watering_can_1", 2, NOW + 300_000))
     }
 

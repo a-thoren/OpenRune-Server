@@ -9,8 +9,9 @@ import org.rsmod.api.player.protect.ProtectedAccess
 import org.rsmod.game.inv.InvObj
 import org.rsmod.game.inv.Inventory
 import org.rsmod.game.inv.isType
-import org.rsmod.utils.bits.getBits
-import org.rsmod.utils.bits.withBits
+import org.rsmod.game.vars.get
+import org.rsmod.game.vars.with
+import org.rsmod.game.vars.without
 
 // UNVERIFIED: that a bucket of another milk doesn't count as a bucket of milk for quests and cats
 // (the wiki lists those uses without saying which milk).
@@ -26,8 +27,8 @@ public object MilkSources {
 
     private val charges = ObjChargeManager()
 
-    private val usesBits by lazy { varObjBits(USES) }
-    private val typeBits by lazy { varObjBits(TYPE) }
+    private val usesBit by lazy { varObjBit(USES) }
+    private val typeBit by lazy { varObjBit(TYPE) }
 
     public val types: Map<Int, String> by lazy {
         enumValues(TYPES).mapValues { RSCM.getReverseMapping(RSCMType.OBJ, (it.value as Number).toInt()) }
@@ -42,10 +43,10 @@ public object MilkSources {
     public fun uses(bucket: InvObj?): Int = charges.getCharges(bucket, USES)
 
     public fun typeIn(bucket: InvObj?): Int? =
-        if (bucket.isType(BUCKET_FILLED) && uses(bucket) > 0) bucket!!.vars.getBits(typeBits) else null
+        if (bucket.isType(BUCKET_FILLED) && uses(bucket) > 0) bucket!!.vars[typeBit] else null
 
     public fun withType(bucket: InvObj, type: Int): InvObj =
-        bucket.copy(vars = bucket.vars.withBits(typeBits, type))
+        bucket.copy(vars = bucket.vars.with(typeBit, type))
 
     public fun has(inv: Inventory, milk: String = MILK): Boolean =
         milk in inv || bucketSlot(inv, milk) != null
@@ -71,14 +72,14 @@ public object MilkSources {
         if (left == 0) {
             empty(inv, slot)
         } else {
-            inv[slot] = bucket.copy(vars = bucket.vars.withBits(usesBits, left))
+            inv[slot] = bucket.copy(vars = bucket.vars.with(usesBit, left))
         }
         return true
     }
 
     public fun empty(inv: Inventory, slot: Int) {
         charges.removeAllCharges(inv, slot, USES)
-        inv[slot] = inv[slot]?.copy(vars = 0)
+        inv[slot] = inv[slot]?.let { it.copy(vars = it.vars.without(typeBit)) }
     }
 
     private fun bucketSlot(inv: Inventory, milk: String): Int? {
@@ -86,8 +87,8 @@ public object MilkSources {
         return inv.indices.firstOrNull { typeIn(inv[it]) == type }
     }
 
-    private fun varObjBits(name: String) =
-        checkNotNull(ServerCacheManager.getVarObjBit(name.asRSCM(RSCMType.VAROBJBIT))).bits
+    private fun varObjBit(name: String) =
+        checkNotNull(ServerCacheManager.getVarObjBit(name.asRSCM(RSCMType.VAROBJBIT)))
 
     private fun enumValues(name: String): Map<Int, Any> =
         checkNotNull(ServerCacheManager.getEnum(name.asRSCM(RSCMType.ENUM))) { "Missing $name." }

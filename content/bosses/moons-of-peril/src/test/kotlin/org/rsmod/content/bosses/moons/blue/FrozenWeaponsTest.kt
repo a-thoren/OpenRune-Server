@@ -13,6 +13,7 @@ import org.junit.jupiter.api.parallel.ResourceLock
 import org.rsmod.content.bosses.moons.blue.FrozenWeapons.FreezeResult
 import org.rsmod.content.bosses.moons.blue.FrozenWeapons.ReleaseResult
 import org.rsmod.game.inv.InvObj
+import org.rsmod.game.vars.legacyObjVars
 
 @Execution(ExecutionMode.SAME_THREAD)
 @ResourceLock("ServerCacheManager")
@@ -24,12 +25,12 @@ class FrozenWeaponsTest {
     @Test
     fun `plain freeze then release returns the weapon to the hands`() {
         val f = BlueFixture()
-        f.player.worn[Wearpos.RightHand.slot] = InvObj(blowpipe, 1, 77)
+        f.player.worn[Wearpos.RightHand.slot] = InvObj(blowpipe, 1, legacyObjVars(77))
         assertEquals(FreezeResult.Frozen, f.frozen.freeze(f.player))
         assertNull(f.player.worn[Wearpos.RightHand.slot])
-        assertEquals(InvObj(blowpipe, 1, 77), f.holding[0])
+        assertEquals(InvObj(blowpipe, 1, legacyObjVars(77)), f.holding[0])
         assertEquals(ReleaseResult.ToHands, f.frozen.release(f.player))
-        assertEquals(InvObj(blowpipe, 1, 77), f.player.worn[Wearpos.RightHand.slot])
+        assertEquals(InvObj(blowpipe, 1, legacyObjVars(77)), f.player.worn[Wearpos.RightHand.slot])
         assertNull(f.holding[0])
         assertEquals(1L, f.total(blowpipe))
     }
@@ -89,10 +90,10 @@ class FrozenWeaponsTest {
     @Test
     fun `vars survive the round trip`() {
         val f = BlueFixture()
-        f.player.worn[Wearpos.RightHand.slot] = InvObj(blowpipe, 1, 12345)
+        f.player.worn[Wearpos.RightHand.slot] = InvObj(blowpipe, 1, legacyObjVars(12345))
         assertEquals(FreezeResult.Frozen, f.frozen.freeze(f.player))
         assertEquals(ReleaseResult.ToHands, f.frozen.release(f.player))
-        assertEquals(12345, f.player.worn[Wearpos.RightHand.slot]?.vars)
+        assertEquals(legacyObjVars(12345), f.player.worn[Wearpos.RightHand.slot]?.vars)
     }
 
     @Test

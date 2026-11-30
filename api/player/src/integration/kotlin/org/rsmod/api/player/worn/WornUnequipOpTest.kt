@@ -12,6 +12,7 @@ import org.rsmod.api.player.righthand
 import org.rsmod.api.testing.GameTestState
 import org.rsmod.events.EventBus
 import org.rsmod.game.inv.InvObj
+import org.rsmod.game.vars.legacyObjVars
 
 /* Obj transaction system is not thread-safe. */
 @Execution(ExecutionMode.SAME_THREAD)
@@ -20,13 +21,13 @@ class WornUnequipOpTest {
     fun GameTestState.`unequip standard obj`() = runBasicGameTest {
         withPlayerInit {
             inv[0] = InvObj("obj.beer")
-            righthand = InvObj("obj.crystal_axe", vars = Int.MAX_VALUE)
+            righthand = InvObj("obj.crystal_axe", vars = legacyObjVars(Int.MAX_VALUE))
 
             val operations = WornUnequipOp(cacheTypes.objs, EventBus())
             val result = operations.unequip(this, Wearpos.RightHand.slot, worn, inv)
             assertInstanceOf<WornUnequipResult.Success>(result)
             assertNull(righthand)
-            assertEquals(InvObj("obj.crystal_axe", vars = Int.MAX_VALUE), inv[1])
+            assertEquals(InvObj("obj.crystal_axe", vars = legacyObjVars(Int.MAX_VALUE)), inv[1])
             assertEquals(InvObj("obj.beer"), inv[0])
         }
     }

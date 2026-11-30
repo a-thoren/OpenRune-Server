@@ -7,6 +7,7 @@ import org.rsmod.game.inv.InvObj
 import org.rsmod.game.inv.Inventory
 import org.rsmod.objtx.TransactionResult
 import org.rsmod.objtx.TransactionResultList
+import org.rsmod.objvars.ObjVars
 
 internal lateinit var cachedPlayerItemStorage: PlayerItemStorage
 
@@ -80,7 +81,7 @@ internal fun Player.invAddWithVirtualStorage(
     inv: Inventory,
     type: String,
     count: Int,
-    vars: Int,
+    vars: ObjVars,
     slot: Int?,
     strict: Boolean,
     cert: Boolean,
@@ -91,7 +92,7 @@ internal fun Player.invAddWithVirtualStorage(
         inv: Inventory,
         type: String,
         count: Int,
-        vars: Int,
+        vars: ObjVars,
         slot: Int?,
         strict: Boolean,
         cert: Boolean,
