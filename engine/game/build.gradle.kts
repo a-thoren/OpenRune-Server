@@ -14,6 +14,7 @@ dependencies {
     implementation(projects.engine.coroutine)
     implementation(projects.engine.events)
     api(projects.engine.map)
+    api(projects.engine.objVars)
     implementation(projects.engine.routefinder)
     implementation(projects.engine.utilsBits)
     implementation(projects.engine.utilsSorting)

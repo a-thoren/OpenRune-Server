@@ -5,7 +5,10 @@ plugins {
     id("test-conventions")
 }
 
-if (path != ":or-cache" && path != ":engine:map" && path != ":engine:routefinder") {
+val cacheFreeModules =
+    setOf(":or-cache", ":engine:map", ":engine:obj-vars", ":engine:routefinder")
+
+if (path !in cacheFreeModules) {
     dependencies {
         implementation(project(":or-cache"))
     }

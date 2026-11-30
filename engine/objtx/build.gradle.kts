@@ -6,3 +6,7 @@ plugins {
 kotlin {
     explicitApi()
 }
+
+dependencies {
+    api(projects.engine.objVars)
+}
