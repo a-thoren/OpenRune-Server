@@ -3,10 +3,9 @@ package org.rsmod.content.interfaces.bank
 import org.rsmod.api.invtx.invTransaction
 import org.rsmod.api.invtx.select
 import org.rsmod.api.player.vars.intVarBit
+import org.rsmod.content.interfaces.bank.util.BankDeposits
 import org.rsmod.game.entity.Player
 import org.rsmod.game.inv.Inventory
-import org.rsmod.game.type.getInvObj
-import org.rsmod.game.type.placeholder
 
 private var Player.bankMainTabSize by intVarBit("varbit.bank_tab_main")
 
@@ -19,9 +18,7 @@ fun Player.bankAppend(from: Inventory, fromSlot: Int): Boolean {
     val obj = from[fromSlot] ?: return false
     val bank = invMap.getOrPut("inv.bank")
     val capacity = bankCapacity
-    val placeholder = placeholder(getInvObj(obj))
-
-    val existing = bank.indexOfFirst { it?.id == obj.id || it?.id == placeholder.id }
+    val existing = BankDeposits.stackSlot(bank, obj)
     val appendsToMain = existing == -1
     val slot =
         if (!appendsToMain) {

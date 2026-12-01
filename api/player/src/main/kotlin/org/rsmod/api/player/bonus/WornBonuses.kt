@@ -1,6 +1,7 @@
 package org.rsmod.api.player.bonus
 
 import dev.openrune.util.Wearpos
+import jakarta.inject.Inject
 import kotlin.math.max
 import org.rsmod.api.config.constants
 import org.rsmod.api.config.refs.params
@@ -14,7 +15,9 @@ import org.rsmod.game.entity.Player
 import org.rsmod.game.type.getInvObj
 import org.rsmod.game.type.getOrNull
 
-public class WornBonuses {
+public class WornBonuses
+@Inject
+constructor(private val modifiers: Set<@JvmSuppressWildcards WornBonusModifier>) {
     public fun strengthBonus(player: Player): Int {
         val bonuses = calculate(player)
         return bonuses.meleeStr
@@ -198,28 +201,30 @@ public class WornBonuses {
         //  Verify if this is visible in equipment bonus interface. If it's not then it can be
         //  handled purely in combat formulae and not here.
 
-        return Bonuses(
-            offStab = offStab,
-            offSlash = offSlash,
-            offCrush = offCrush,
-            offMagic = offMagic,
-            offRange = offRange,
-            defStab = defStab,
-            defSlash = defSlash,
-            defCrush = defCrush,
-            defRange = defRange,
-            defMagic = defMagic,
-            meleeStr = meleeStr,
-            rangedStr = rangedStr,
-            magicDmg = magicDmg,
-            prayer = prayer,
-            undead = undead,
-            slayer = slayer,
-            magicDmgAdditive = magicDmgAdditive,
-            magicDmgMultiplier = (magicDmgMultiplier * 10).toInt(),
-            undeadMeleeOnly = undeadMeleeOnly,
-            slayerMeleeOnly = slayerMeleeOnly,
-        )
+        val bonuses =
+            Bonuses(
+                offStab = offStab,
+                offSlash = offSlash,
+                offCrush = offCrush,
+                offMagic = offMagic,
+                offRange = offRange,
+                defStab = defStab,
+                defSlash = defSlash,
+                defCrush = defCrush,
+                defRange = defRange,
+                defMagic = defMagic,
+                meleeStr = meleeStr,
+                rangedStr = rangedStr,
+                magicDmg = magicDmg,
+                prayer = prayer,
+                undead = undead,
+                slayer = slayer,
+                magicDmgAdditive = magicDmgAdditive,
+                magicDmgMultiplier = (magicDmgMultiplier * 10).toInt(),
+                undeadMeleeOnly = undeadMeleeOnly,
+                slayerMeleeOnly = slayerMeleeOnly,
+            )
+        return modifiers.fold(bonuses) { current, modifier -> modifier.modify(player, current) }
     }
 
     private fun Player.isWearingEliteMageVoid(): Boolean =

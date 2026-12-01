@@ -4,3 +4,25 @@
 # Holds the bit ranges that predate base vars (charges, blowpipe darts, milk type).
 [[varobj]]
 id = "varobj.legacy"
+
+# Item affixes: rarity and item level, then one affix per var.
+[[varobj]]
+id = "varobj.affix_header"
+
+[[varobj]]
+id = "varobj.affix_1"
+
+[[varobj]]
+id = "varobj.affix_2"
+
+[[varobj]]
+id = "varobj.affix_3"
+
+[[varobj]]
+id = "varobj.affix_4"
+
+[[varobj]]
+id = "varobj.affix_5"
+
+[[varobj]]
+id = "varobj.affix_6"

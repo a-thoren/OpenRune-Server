@@ -1,0 +1,2 @@
+[clientscript,item_affix_update](string $payload)
+return;

@@ -103,7 +103,7 @@ public class ObjRegistry @Inject constructor(private val updates: ZoneUpdateMap)
         if (!isPrivate || receiverId != other.nullableReceiverId) {
             return false
         }
-        if (!stackable) {
+        if (!stackable || vars.isNotEmpty() || other.vars.isNotEmpty()) {
             return false
         }
         val totalCount = count.toLong() + other.count
@@ -111,7 +111,7 @@ public class ObjRegistry @Inject constructor(private val updates: ZoneUpdateMap)
     }
 
     private fun Obj.singleCopy(): Obj =
-        Obj(coords, entity.copy(count = 1), creationCycle, receiverId, ownerId).also {
+        Obj(coords, entity.copy(count = 1), creationCycle, receiverId, ownerId, vars).also {
             it.copyTimers(this)
         }
 

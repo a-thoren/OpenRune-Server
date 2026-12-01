@@ -214,12 +214,14 @@ public class Transaction<T>(
             if (isDummyitem) {
                 return TransactionResult.RestrictedDummyitem
             }
-            val placeholderSlot = if (placeholders) findPlaceholderSlot(obj) else null
+            // A copy with vars can leave a placeholder behind while a plain stack remains.
+            val previousSlot = indexOfPlain(obj)
+            val placeholderSlot =
+                if (placeholders && previousSlot == null) findPlaceholderSlot(obj) else null
             if (placeholderSlot != null) {
                 this[placeholderSlot] = TransactionObj(obj, count)
                 return TransactionResult.Ok(requested = count, completed = count)
             }
-            val previousSlot = indexOfPlain(obj)
             if (previousSlot != null) {
                 val prevCount = this[previousSlot]?.count ?: 0
                 val sumCount = count.toLong() + prevCount

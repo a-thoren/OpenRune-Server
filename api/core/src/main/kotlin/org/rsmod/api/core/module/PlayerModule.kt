@@ -2,6 +2,7 @@ package org.rsmod.api.core.module
 
 import com.google.inject.Provider
 import jakarta.inject.Inject
+import org.rsmod.api.player.bonus.WornBonusModifier
 import org.rsmod.api.player.hook.GroundItemDropResolver
 import org.rsmod.api.player.hook.HeldEquipValidateHook
 import org.rsmod.api.player.hook.PlayerGroundItemDropHook
@@ -22,6 +23,7 @@ public object PlayerModule : ExtendedModule() {
         newSetBinding<HeldEquipValidateHook>()
         newSetBinding<PlayerGroundItemDropHook>()
         newSetBinding<PlayerObjTakeValidateHook>()
+        newSetBinding<WornBonusModifier>()
         bindInstance<MusicPlayer>()
         bindInstance<ProtectedAccessContextFactory>()
         bindInstance<ProtectedAccessLauncher>()

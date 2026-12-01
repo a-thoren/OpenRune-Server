@@ -103,7 +103,7 @@ constructor(
         CollectionLog.grant(receiver, obj, count)
         if (
             !receiveHooks.any { it.tryReceive(receiver, obj, count) } &&
-                !consumedByHook(obj, count, coords, duration, receiver)
+                !consumedByHook(obj, count, coords, duration, receiver, npc, eventId)
         ) {
             val spawned = objRepo.add(obj, coords, duration, receiver, count)
             ClientScripts.lootTrackerAddLoot(receiver, npc.id, eventId, spawned.type, spawned.count)
@@ -119,12 +119,15 @@ constructor(
         coords: CoordGrid,
         duration: Int,
         receiver: Player,
+        npc: Npc,
+        eventId: Int,
     ): Boolean {
         if (count != 1) {
             return false
         }
         val type = ServerCacheManager.getItem(obj.asRSCM(RSCMType.OBJ)) ?: return false
-        val context = NpcDeathDropContext(receiver, type, coords, duration, objRepo)
+        val context =
+            NpcDeathDropContext(receiver, type, coords, duration, objRepo, npc, eventId)
         return deathDropHooks.any { it.tryConsume(context) }
     }
 }

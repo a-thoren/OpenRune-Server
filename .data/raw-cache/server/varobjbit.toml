@@ -69,3 +69,87 @@ id = "varobjbit.bank_filler"
 varobj = "varobj.legacy"
 startBit = 0
 endBit = 0
+
+[[varobjbit]]
+id = "varobjbit.affix_rarity"
+varobj = "varobj.affix_header"
+startBit = 0
+endBit = 1
+
+[[varobjbit]]
+id = "varobjbit.affix_item_level"
+varobj = "varobj.affix_header"
+startBit = 2
+endBit = 8
+
+[[varobjbit]]
+id = "varobjbit.affix_1_id"
+varobj = "varobj.affix_1"
+startBit = 0
+endBit = 14
+
+[[varobjbit]]
+id = "varobjbit.affix_1_roll"
+varobj = "varobj.affix_1"
+startBit = 15
+endBit = 30
+
+[[varobjbit]]
+id = "varobjbit.affix_2_id"
+varobj = "varobj.affix_2"
+startBit = 0
+endBit = 14
+
+[[varobjbit]]
+id = "varobjbit.affix_2_roll"
+varobj = "varobj.affix_2"
+startBit = 15
+endBit = 30
+
+[[varobjbit]]
+id = "varobjbit.affix_3_id"
+varobj = "varobj.affix_3"
+startBit = 0
+endBit = 14
+
+[[varobjbit]]
+id = "varobjbit.affix_3_roll"
+varobj = "varobj.affix_3"
+startBit = 15
+endBit = 30
+
+[[varobjbit]]
+id = "varobjbit.affix_4_id"
+varobj = "varobj.affix_4"
+startBit = 0
+endBit = 14
+
+[[varobjbit]]
+id = "varobjbit.affix_4_roll"
+varobj = "varobj.affix_4"
+startBit = 15
+endBit = 30
+
+[[varobjbit]]
+id = "varobjbit.affix_5_id"
+varobj = "varobj.affix_5"
+startBit = 0
+endBit = 14
+
+[[varobjbit]]
+id = "varobjbit.affix_5_roll"
+varobj = "varobj.affix_5"
+startBit = 15
+endBit = 30
+
+[[varobjbit]]
+id = "varobjbit.affix_6_id"
+varobj = "varobj.affix_6"
+startBit = 0
+endBit = 14
+
+[[varobjbit]]
+id = "varobjbit.affix_6_roll"
+varobj = "varobj.affix_6"
+startBit = 15
+endBit = 30

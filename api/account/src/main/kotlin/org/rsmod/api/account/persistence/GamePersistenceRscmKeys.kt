@@ -3,6 +3,8 @@ package org.rsmod.api.account.persistence
 import dev.openrune.ServerCacheManager
 import dev.openrune.rscm.RSCM
 import dev.openrune.rscm.RSCMType
+import dev.openrune.types.varp.VarpLifetime
+import org.rsmod.game.vars.LEGACY_VAROBJ
 
 /**
  * DB stores RSCM string keys (`varp.*`, `inv.*`, `obj.*`). Legacy rows may still have plain
@@ -48,6 +50,25 @@ internal object GamePersistenceRscmKeys {
     }
 
     fun encodeObjKey(objId: Int): String = RSCM.getReverseMapping(RSCMType.OBJ, objId)
+
+    /** Returns null for a varobj that no longer exists or that has its own column. */
+    fun decodeVarObjKey(db: String): Int? {
+        val t = db.trim()
+        if (t == LEGACY_VAROBJ) {
+            return null
+        }
+        val varobj = RSCM.getRSCMOrNull(t, RSCMType.VAROBJ)
+        return varobj?.takeIf { it >= 0 && ServerCacheManager.getVarObj(it) != null }
+    }
+
+    /** Returns null for a varobj that is not saved in its own row: temporary or legacy. */
+    fun encodeVarObjKey(varobj: Int): String? {
+        val type = ServerCacheManager.getVarObj(varobj) ?: return null
+        if (type.scope != VarpLifetime.Perm) {
+            return null
+        }
+        return RSCM.getReverseMapping(RSCMType.VAROBJ, varobj).takeIf { it != LEGACY_VAROBJ }
+    }
 
     private fun isPlainIntKey(t: String): Boolean {
         if (t == "-1") {

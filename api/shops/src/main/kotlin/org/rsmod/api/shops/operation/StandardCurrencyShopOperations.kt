@@ -200,6 +200,10 @@ public open class StandardCurrencyShopOperations(
 
     override fun invSell(player: Player, sideInv: Inventory, shop: Shop, slot: Int, request: Int) {
         val obj = sideInv[slot] ?: return
+        if (obj.vars.isNotEmpty()) {
+            player.mes("You can't sell this item to a shop.")
+            return
+        }
         val objType = getInvObj(obj)
         val uncertType = uncert(objType)
 
@@ -227,7 +231,9 @@ public open class StandardCurrencyShopOperations(
             return
         }
 
-        val invCappedRequest = min(sideInv.count(obj, objType), request)
+        val plainCount =
+            sideInv.sumOf { if (it != null && it.id == obj.id && it.vars.isEmpty()) it.count else 0 }
+        val invCappedRequest = min(plainCount, request)
         if (invCappedRequest == 0) {
             return
         }

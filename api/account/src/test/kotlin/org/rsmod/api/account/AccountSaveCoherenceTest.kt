@@ -7,6 +7,9 @@ import dev.or2.sql.OpenRuneSql
 import io.mockk.coEvery
 import io.mockk.every
 import io.mockk.mockk
+import io.mockk.mockkObject
+import io.mockk.slot
+import io.mockk.unmockkObject
 import java.sql.PreparedStatement
 import java.sql.ResultSet
 import kotlinx.coroutines.CompletableDeferred
@@ -24,12 +27,15 @@ import org.junit.jupiter.api.parallel.ExecutionMode
 import org.junit.jupiter.api.parallel.ResourceLock
 import org.rsmod.api.account.autosave.PlayerAutosaveOrchestrator
 import org.rsmod.api.account.character.CharacterDataStage
+import org.rsmod.api.account.character.CharacterMetadataList
+import org.rsmod.api.account.character.inv.CharacterInventoryData
 import org.rsmod.api.account.character.inv.CharacterInventoryApplier
 import org.rsmod.api.account.character.inv.CharacterInventoryPipeline
 import org.rsmod.api.account.character.main.CharacterAccountApplier
 import org.rsmod.api.account.character.main.CharacterAccountRepository
 import org.rsmod.api.account.character.stats.CharacterStatApplier
 import org.rsmod.api.account.character.stats.CharacterStatPipeline
+import org.rsmod.api.account.persistence.GamePersistenceRscmKeys
 import org.rsmod.api.account.saver.AccountSavingService
 import org.rsmod.api.account.saver.request.AccountSaveRequest
 import org.rsmod.api.account.saver.request.AccountSaveResponse
@@ -42,7 +48,10 @@ import org.rsmod.game.entity.Player
 import org.rsmod.game.entity.PlayerPersistenceHints
 import org.rsmod.game.inv.InvObj
 import org.rsmod.game.inv.Inventory
+import org.rsmod.game.vars.legacyObjVars
 import org.rsmod.game.world.WorldType
+import org.rsmod.objvars.ObjVars
+import org.rsmod.objvars.UncheckedVarObj
 
 @Execution(ExecutionMode.SAME_THREAD)
 @ResourceLock("ServerCacheManager")
@@ -66,6 +75,7 @@ class AccountSaveCoherenceTest {
     fun releaseHooks() {
         PlayerPersistenceHints.bind {}
         AttributeMap.persistenceMutationSink = null
+        unmockkObject(GamePersistenceRscmKeys)
     }
 
     @Test
@@ -204,6 +214,146 @@ class AccountSaveCoherenceTest {
         assertEquals(listOf(0, 1, 2), callbacks)
     }
 
+    @Test
+    @OptIn(UncheckedVarObj::class)
+    fun `obj vars are cleared before the objs are written and inserted after them`() {
+        stubVarObjKeys()
+        val player = player()
+        val vars = legacyObjVars(77).with(FIRST, 5).with(SECOND, Int.MIN_VALUE).with(UNSAVED, 9)
+        player.worn[0] = player.worn[0]!!.copy(vars = vars)
+        val writes = save(player)
+        val upsert = writes.rows("game/inventory/upsert_inventory_obj.sql").single()
+        assertEquals(77, upsert[6])
+        assertEquals(
+            listOf(
+                mapOf(1 to 2, 2 to "inv.worn", 3 to 0, 4 to "varobj.first", 5 to 5),
+                mapOf(1 to 2, 2 to "inv.worn", 3 to 0, 4 to "varobj.second", 5 to Int.MIN_VALUE),
+            ),
+            writes.rows(INSERT_VARS),
+        )
+        val order = writes.order.distinct().map(::nameOf).filterNotNull()
+        assertEquals(listOf(DELETE_VARS, UPSERT_OBJ, INSERT_VARS), order)
+    }
+
+    @Test
+    @OptIn(UncheckedVarObj::class)
+    fun `a plain obj reusing a slot saves none of the previous obj's vars`() {
+        stubVarObjKeys()
+        val player = player()
+        val plain = player.worn[0]!!
+        player.worn[0] = plain.copy(vars = ObjVars.EMPTY.with(FIRST, 5))
+        assertEquals(1, save(player).rows(INSERT_VARS).size)
+        player.worn[0] = plain
+        val writes = save(player)
+        assertEquals(listOf(mapOf(1 to 2)), writes.rows(DELETE_VARS))
+        assertTrue(writes.rows(INSERT_VARS).isEmpty())
+    }
+
+    @Test
+    @OptIn(UncheckedVarObj::class)
+    fun `loading joins obj vars onto their slot and skips unknown ones`() {
+        stubVarObjKeys()
+        val loaded =
+            load(
+                objs = listOf(objRow(slot = 0, vars = 77), objRow(slot = 1, vars = 0)),
+                vars =
+                    listOf(
+                        varRow(slot = 0, "varobj.first", 5),
+                        varRow(slot = 0, "varobj.second", Int.MIN_VALUE),
+                        varRow(slot = 0, "varobj.removed", 3),
+                        varRow(slot = 4, "varobj.first", 6),
+                    ),
+            )
+        val expected = legacyObjVars(77).with(FIRST, 5).with(SECOND, Int.MIN_VALUE)
+        assertEquals(setOf(0, 1), loaded.keys)
+        assertEquals(expected, loaded.getValue(0).vars)
+        assertTrue(loaded.getValue(1).vars.isEmpty())
+    }
+
+    @Test
+    fun `the legacy varobj never gets a row of its own`() {
+        assertEquals(null, GamePersistenceRscmKeys.encodeVarObjKey(0))
+        assertEquals(null, GamePersistenceRscmKeys.decodeVarObjKey("varobj.legacy"))
+        assertEquals(null, GamePersistenceRscmKeys.decodeVarObjKey("varobj.no_such_varobj"))
+        assertEquals(null, GamePersistenceRscmKeys.encodeVarObjKey(60_000))
+    }
+
+    private fun stubVarObjKeys() {
+        val keys = mapOf(FIRST to "varobj.first", SECOND to "varobj.second")
+        mockkObject(GamePersistenceRscmKeys)
+        every { GamePersistenceRscmKeys.encodeVarObjKey(any()) } answers { keys[firstArg<Int>()] }
+        every { GamePersistenceRscmKeys.decodeVarObjKey(any()) } answers
+            {
+                keys.entries.firstOrNull { it.value == firstArg<String>() }?.key
+            }
+    }
+
+    private fun save(player: Player): SqlWrites {
+        requests.clear()
+        manager.save(player) {}
+        manager.capturePendingSaves()
+        return SqlWrites().also { persist(requests.single(), it) }
+    }
+
+    private fun nameOf(sql: String): String? =
+        listOf(DELETE_VARS, UPSERT_OBJ, INSERT_VARS).firstOrNull { OpenRuneSql.text(it) == sql }
+
+    private fun objRow(slot: Int, vars: Int): Map<String, Any> =
+        mapOf(
+            "character_id" to 2,
+            "inv" to "inv.worn",
+            "slot" to slot,
+            "obj" to "obj.bronze_sword",
+            "count" to 1,
+            "vars" to vars,
+        )
+
+    private fun varRow(slot: Int, varobj: String, value: Int): Map<String, Any> =
+        mapOf(
+            "character_id" to 2,
+            "inv" to "inv.worn",
+            "slot" to slot,
+            "varobj" to varobj,
+            "value" to value,
+        )
+
+    private fun load(
+        objs: List<Map<String, Any>>,
+        vars: List<Map<String, Any>>,
+    ): Map<Int, CharacterInventoryData.Obj> {
+        val connection =
+            mockk<DatabaseConnection> {
+                every { prepareStatement(any()) } answers
+                    {
+                        val sql = firstArg<String>()
+                        val rows =
+                            when {
+                                "FROM inventory_obj_vars" in sql -> vars
+                                "FROM inventory_objs" in sql -> objs
+                                else -> listOf(mapOf("character_id" to 2, "inv_type" to "inv.worn"))
+                            }
+                        mockk<PreparedStatement>(relaxed = true) {
+                            every { executeQuery() } returns resultSet(rows)
+                        }
+                    }
+            }
+        val metadata = mockk<CharacterMetadataList>(relaxed = true) { every { characterId } returns 2 }
+        val data = slot<CharacterInventoryData>()
+        every { metadata.add(any<CharacterInventoryApplier>(), capture(data)) } returns Unit
+        CharacterInventoryPipeline(CharacterInventoryApplier()).append(connection, metadata)
+        return data.captured.inventories.single().objs
+    }
+
+    private fun resultSet(rows: List<Map<String, Any>>): ResultSet {
+        var index = -1
+        return mockk {
+            every { next() } answers { ++index < rows.size }
+            every { getInt(any<String>()) } answers { rows[index].getValue(firstArg()) as Int }
+            every { getString(any<String>()) } answers { rows[index].getValue(firstArg()) as String }
+            every { close() } returns Unit
+        }
+    }
+
     private fun persist(request: AccountSaveRequest, writes: SqlWrites) {
         repository.save(writes.connection, request.account, request.characterId, 1)
         request.segments.forEach { it.save(writes.connection, request.characterId) }
@@ -223,6 +373,7 @@ class AccountSaveCoherenceTest {
     private inner class SqlWrites(private val onFirstWrite: () -> Unit = {}) {
         private val batches = mutableMapOf<String, MutableList<Map<Int, Any?>>>()
         private var firstWrite = true
+        val order = mutableListOf<String>()
         val connection = mockk<DatabaseConnection> {
             every { prepareStatement(any()) } answers { statement(firstArg()) }
         }
@@ -235,6 +386,7 @@ class AccountSaveCoherenceTest {
         private fun statement(sql: String): PreparedStatement {
             val params = mutableMapOf<Int, Any?>()
             fun record() {
+                order += sql
                 batches.getOrPut(sql) { mutableListOf() }.add(params.toMap())
                 if (firstWrite) {
                     firstWrite = false
@@ -257,6 +409,13 @@ class AccountSaveCoherenceTest {
     }
 
     companion object {
+        private const val FIRST = 20
+        private const val SECOND = 21
+        private const val UNSAVED = 22
+        private const val UPSERT_OBJ = "game/inventory/upsert_inventory_obj.sql"
+        private const val DELETE_VARS = "game/inventory/delete_obj_vars_for_character.sql"
+        private const val INSERT_VARS = "game/inventory/insert_inventory_obj_var.sql"
+
         @JvmStatic
         @BeforeAll
         fun cache() {

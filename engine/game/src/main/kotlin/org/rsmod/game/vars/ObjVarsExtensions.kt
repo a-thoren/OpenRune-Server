@@ -13,7 +13,7 @@ import org.rsmod.utils.bits.bitMask
 import org.rsmod.utils.bits.getBits
 import org.rsmod.utils.bits.withBits
 
-private const val LEGACY_VAROBJ = "varobj.legacy"
+public const val LEGACY_VAROBJ: String = "varobj.legacy"
 
 /** The single 32-bit value that `inventory_objs.vars` stores for an obj. */
 public val ObjVars.legacy: Int

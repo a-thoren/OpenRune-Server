@@ -1,0 +1,43 @@
+[gamevals.clientscript]
+item_affix_update = 45600
+
+[gamevals.dbtable]
+item_affixes = 64120
+
+[gamevals.dbrow]
+item_affix_oxhide = 61000
+item_affix_giantkin = 61001
+item_affix_dragonsblood = 61002
+item_affix_taut = 61003
+item_affix_longflight = 61004
+item_affix_skypiercing = 61005
+item_affix_glimmering = 61006
+item_affix_runelit = 61007
+item_affix_starforged = 61008
+item_affix_banded = 61009
+item_affix_rampart = 61010
+item_affix_mountainborn = 61011
+item_affix_annealed = 61012
+item_affix_garrison = 61013
+item_affix_colossal = 61014
+item_affix_weighty = 61015
+item_affix_warborn = 61016
+item_affix_earthshaking = 61017
+item_affix_fletched = 61018
+item_affix_hawkeyed = 61019
+item_affix_stormstrung = 61020
+item_affix_of_sparring = 61021
+item_affix_of_duels = 61022
+item_affix_of_champions = 61023
+item_affix_of_marksmen = 61024
+item_affix_of_hawks = 61025
+item_affix_of_the_comet = 61026
+item_affix_of_study = 61027
+item_affix_of_scholars = 61028
+item_affix_of_the_archive = 61029
+item_affix_of_salt = 61030
+item_affix_of_wards = 61031
+item_affix_of_the_null = 61032
+item_affix_of_devotion = 61033
+item_affix_of_the_abbey = 61034
+item_affix_of_saints = 61035
