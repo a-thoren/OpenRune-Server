@@ -911,3 +911,10 @@
 # Grimstone Dungeon: uneven stone ledges to the frost dragons
 2902 10454 0	2902 10456 0	Climb Uneven stone ledges loc.grimstone_shortcut_south	83 stat.agility
 2902 10456 0	2902 10454 0	Climb Uneven stone ledges loc.grimstone_shortcut_south	83 stat.agility
+
+## Waterbirth Island Dungeon: one-way crevice to the chamber before the Kings' ladder, 81 Agility
+1852 4406 3	1862 4406 1	Squeeze-Through Crevice loc.dagannoth_crevice	81 stat.agility
+
+## Wilderness God Wars Dungeon: jutting wall between the cavern and the crevice down, 60 Agility
+3066 10149 3	3066 10147 3	Pass Jutting wall loc.wilderness_gwd_agilityobstacle	60 stat.agility
+3066 10147 3	3066 10149 3	Pass Jutting wall loc.wilderness_gwd_agilityobstacle	60 stat.agility

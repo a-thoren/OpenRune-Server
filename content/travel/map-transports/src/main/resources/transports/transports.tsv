@@ -2225,16 +2225,8 @@
 2429 9825 0	2430 3424 0	Use Tunnel loc.slayer_cave_exit_left
 2435 9807 0	2429 9807 0	Enter Tunnel loc.slayer_cave_tunnel_right
 2435 9806 0	2429 9806 0	Enter Tunnel loc.slayer_cave_tunnel_right
-2402 3420 0	2409 9812 0	Enter Cave entrance loc.eyeglo_brimstails_cave_entrance
 2409 9812 0	2402 3419 0	Exit Tunnel loc.eyeglo_dungeon_exit_left
 2402 3419 0	2409 9812 0	Enter Cave entrance loc.eyeglo_brimstails_cave_entrance
-2402 3418 0	2409 9812 0	Enter Cave entrance loc.eyeglo_brimstails_cave_entrance
-2403 3421 0	2409 9812 0	Enter Cave entrance loc.eyeglo_brimstails_cave_entrance
-2408 9812 0	2402 3419 0	Exit Tunnel loc.eyeglo_dungeon_exit_right
-2403 3417 0	2409 9812 0	Enter Cave entrance loc.eyeglo_brimstails_cave_entrance
-2405 3420 0	2409 9812 0	Enter Cave entrance loc.eyeglo_brimstails_cave_entrance
-2405 3419 0	2409 9812 0	Enter Cave entrance loc.eyeglo_brimstails_cave_entrance
-2405 3418 0	2409 9812 0	Enter Cave entrance loc.eyeglo_brimstails_cave_entrance
 
 # Tolna's Rift
 3309 3452 0	3105 5280 0	Enter Rift loc.soulbane_falloff2_rope_multi
@@ -4853,6 +4845,100 @@
 2707 10205 0	2744 3830 1	Exit Cave loc.eaglepeak_ice_cave_entrance
 2707 10206 0	2744 3830 1	Exit Cave loc.eaglepeak_ice_cave_entrance
 2707 10204 0	2744 3830 1	Exit Cave loc.eaglepeak_ice_cave_entrance
+
+# Waterbirth Island Dungeon
+# Island cave to sublevel 1, and the steps back up
+2523 3740 0	2442 10146 0	Enter Cave entrance loc.dagannoth_caveentrance_rock
+2442 10146 0	2523 3740 0	Climb Steps loc.dagannoth_rocky_steps
+
+# Sublevel 1: the three path doors open with a pet rock on one pressure pad and the player on the other; they open freely from the east
+2490 10162 0	2492 10163 0	Open Door loc.dagannoth_pressure_door		obj.vt_useless_rock=1
+2490 10164 0	2492 10163 0	Open Door loc.dagannoth_pressure_door		obj.vt_useless_rock=1
+2492 10163 0	2490 10163 0	Open Door loc.dagannoth_pressure_door
+2490 10146 0	2492 10147 0	Open Door loc.dagannoth_pressure_door2		obj.vt_useless_rock=1
+2490 10148 0	2492 10147 0	Open Door loc.dagannoth_pressure_door2		obj.vt_useless_rock=1
+2492 10147 0	2490 10147 0	Open Door loc.dagannoth_pressure_door2
+2490 10130 0	2492 10131 0	Open Door loc.dagannoth_pressure_door3		obj.vt_useless_rock=1
+2490 10132 0	2492 10131 0	Open Door loc.dagannoth_pressure_door3		obj.vt_useless_rock=1
+2492 10131 0	2490 10131 0	Open Door loc.dagannoth_pressure_door3
+
+# The door supports into the ladder room: a rune thrownaxe special on a neighbouring support knocks all three down
+2545 10146 0	2545 10144 0	Attack Door-support loc.thzq_tombroomr2	40 stat.ranged	obj.rune_thrownaxe=1
+2542 10143 0	2544 10143 0	Attack Door-support loc.thzq_tombroomr2	40 stat.ranged	obj.rune_thrownaxe=1
+2545 10140 0	2545 10142 0	Attack Door-support loc.thzq_tombroomr2	40 stat.ranged	obj.rune_thrownaxe=1
+
+# The paths and door props to the ladder room need a pet rock and a rune thrownaxe or a second player, so only the 85 Agility mountain top cave leads in
+2544 3741 0	2545 10143 0	Enter Cave entrance loc.dagannoth_caveentrance_ice
+2545 10143 0	2544 3741 0	Climb-up Iron ladder loc.dagannoth_ladder_base_ext2						2
+2545 10143 0	1799 4406 3	Climb-down Iron ladder loc.dagannoth_ladder_base_ext2						2
+1798 4407 3	2545 10143 0	Climb-up Ladder loc.dagexp_entrance_ladder						2
+1798 4405 3	2545 10143 0	Climb-up Ladder loc.dagexp_entrance_ladder						2
+
+# Sublevels 2 to 5: each ladder lands on the tile past its partner
+1890 4409 0	1890 4406 1	Climb-up Ladder loc.dagexp_ladder22						2
+1889 4408 0	1890 4406 1	Climb-up Ladder loc.dagexp_ladder22						2
+1957 4370 0	1957 4373 1	Climb-up Ladder loc.dagexp_ladder23						2
+1956 4371 0	1957 4373 1	Climb-up Ladder loc.dagexp_ladder23						2
+1798 4381 1	1796 4382 2	Climb-up Ladder loc.dagexp_ladder12						2
+1799 4382 1	1796 4382 2	Climb-up Ladder loc.dagexp_ladder12						2
+1799 4389 1	1799 4386 2	Climb-up Ladder loc.dagexp_ladder9						2
+1802 4368 1	1800 4369 2	Climb-up Ladder loc.dagexp_ladder13						2
+1803 4369 1	1800 4369 2	Climb-up Ladder loc.dagexp_ladder13						2
+1810 4393 1	1812 4394 2	Climb-up Ladder loc.dagexp_ladder8						2
+1809 4394 1	1812 4394 2	Climb-up Ladder loc.dagexp_ladder8						2
+1828 4362 1	1825 4362 2	Climb-up Ladder loc.dagexp_ladder16						2
+1850 4384 1	1850 4387 2	Climb-up Ladder loc.dagexp_ladder30						2
+1849 4385 1	1850 4387 2	Climb-up Ladder loc.dagexp_ladder30						2
+1863 4370 1	1863 4373 2	Climb-up Ladder loc.dagexp_ladder17						2
+1864 4371 1	1863 4373 2	Climb-up Ladder loc.dagexp_ladder17						2
+1864 4390 1	1864 4387 2	Climb-up Ladder loc.dagexp_ladder20						2
+1863 4389 1	1864 4387 2	Climb-up Ladder loc.dagexp_ladder20						2
+1890 4406 1	1890 4409 0	Climb-down Ladder loc.dagexp_ladder21						2
+1889 4407 1	1890 4409 0	Climb-down Ladder loc.dagexp_ladder21						2
+1932 4377 1	1932 4380 2	Climb-up Ladder loc.dagexp_ladder32						2
+1931 4378 1	1932 4380 2	Climb-up Ladder loc.dagexp_ladder32						2
+1957 4373 1	1957 4370 0	Climb-down Ladder loc.dagexp_ladder24						2
+1797 4381 2	1799 4382 1	Climb-down Ladder loc.dagexp_ladder11						2
+1796 4382 2	1799 4382 1	Climb-down Ladder loc.dagexp_ladder11						2
+1799 4386 2	1799 4389 1	Climb-down Ladder loc.dagexp_ladder10						2
+1801 4368 2	1803 4369 1	Climb-down Ladder loc.dagexp_ladder14						2
+1800 4369 2	1803 4369 1	Climb-down Ladder loc.dagexp_ladder14						2
+1810 4405 2	1807 4405 3	Climb-up Ladder loc.dagexp_ladder2						2
+1811 4393 2	1809 4394 1	Climb-down Ladder loc.dagexp_ladder7						2
+1812 4394 2	1809 4394 1	Climb-down Ladder loc.dagexp_ladder7						2
+1822 4404 2	1825 4404 3	Climb-up Ladder loc.dagexp_ladder4						2
+1824 4382 2	1824 4379 3	Climb-up Ladder loc.dagexp_ladder25						2
+1825 4362 2	1828 4362 1	Climb-down Ladder loc.dagexp_ladder15						2
+1834 4387 2	1834 4390 3	Climb-up Ladder loc.dagexp_ladder6						2
+1833 4388 2	1834 4390 3	Climb-up Ladder loc.dagexp_ladder6						2
+1838 4374 2	1838 4377 3	Climb-up Ladder loc.dagexp_ladder28						2
+1850 4387 2	1850 4384 1	Climb-down Ladder loc.dagexp_ladder29						2
+1849 4386 2	1850 4384 1	Climb-down Ladder loc.dagexp_ladder29						2
+1863 4373 2	1863 4370 1	Climb-down Ladder loc.dagexp_ladder18						2
+1864 4387 2	1864 4390 1	Climb-down Ladder loc.dagexp_ladder19						2
+1932 4380 2	1932 4377 1	Climb-down Ladder loc.dagexp_ladder31						2
+1931 4379 2	1932 4377 1	Climb-down Ladder loc.dagexp_ladder31						2
+1961 4392 2	1961 4393 3	Climb-up Ladder loc.dagexp_ladder34						2
+1960 4391 2	1961 4393 3	Climb-up Ladder loc.dagexp_ladder34						2
+1807 4405 3	1810 4405 2	Climb-down Ladder loc.dagexp_ladder1						2
+1824 4379 3	1824 4382 2	Climb-down Ladder loc.dagexp_ladder26						2
+1825 4404 3	1822 4404 2	Climb-down Ladder loc.dagexp_ladder3						2
+1834 4390 3	1834 4387 2	Climb-down Ladder loc.dagexp_ladder5						2
+1838 4377 3	1838 4374 2	Climb-down Ladder loc.dagexp_ladder27						2
+
+# The rock lobster rooms past the Kings' ladder end at a ladder up to the Lighthouse dungeon, after Horror from the Deep
+1975 4407 3	2510 10019 0	Climb-up Ladder loc.dagexp_exit_ladder			Horror from the Deep			2
+1974 4408 3	2510 10019 0	Climb-up Ladder loc.dagexp_exit_ladder			Horror from the Deep			2
+
+# Kings' ladder to the Dagannoth Kings (standard lair), and back up
+1911 4366 0	2899 4450 0	Standard Kings' ladder loc.dagexp_bossroomladder_down						2
+1910 4367 0	2899 4450 0	Standard Kings' ladder loc.dagexp_bossroomladder_down						2
+2899 4450 0	1912 4367 0	Climb-up Kings' ladder loc.dagexp_bossroomladder_up						2
+2900 4449 0	1912 4367 0	Climb-up Kings' ladder loc.dagexp_bossroomladder_up						2
+
+# The root beside the Kings' ladder to the small area with the crack for peeking into the lair
+1918 4367 0	1918 4365 0	Step-over Root loc.dk_peek_root
+1918 4365 0	1918 4367 0	Step-over Root loc.dk_peek_root
 
 # Keldagrim
 2730 3714 0	2773 10162 0	Enter Tunnel loc.trollromance_stronghold_exit_tunnel
@@ -7506,3 +7592,75 @@
 ## Chapel back door 2
 2581 7842 0	2581 7841 0	Open Door loc.sangvesti_chapel_back_door_2				varbit.sangvesti_chapel_back_door_2=1		1
 2581 7841 0	2581 7842 0	Open Door loc.sangvesti_chapel_back_door_2				varbit.sangvesti_chapel_back_door_2=1		1
+
+# Civitas illa Fortis: Knights of Varlamore building, first to second floor
+1671 3167 1	1671 3171 2	Climb-up Staircase loc.civitas_palace_stairs_up						1
+1671 3171 2	1671 3167 1	Climb-down Staircase loc.civitas_palace_stairs_down						1
+1689 3167 1	1689 3171 2	Climb-up Staircase loc.civitas_palace_stairs_up						1
+1689 3171 2	1689 3167 1	Climb-down Staircase loc.civitas_palace_stairs_down						1
+
+# Aldarin: Villa Lucens cellar
+1450 2938 0	1446 9338 0	Enter Cellar entrance loc.aldarin_cellar_entrance
+1450 2939 0	1446 9338 0	Enter Cellar entrance loc.aldarin_cellar_entrance
+1446 9338 0	1450 2938 0	Climb-up Stairs loc.doti_cellar_stair_exit_villa
+1446 9339 0	1450 2938 0	Climb-up Stairs loc.doti_cellar_stair_exit_villa
+
+# Civitas illa Fortis: thieves' underground
+1622 3164 0	1622 9563 0	Climb-down Ladder loc.civitas_ladder_dungeon_inner_top						2
+1613 3175 0	1614 9575 0	Climb-down Ladder loc.civitas_ladder_dungeon_outer_top						2
+1622 9563 0	1622 3164 0	Climb-up Ladder loc.civitas_ladder_dungeon_inner						1
+1614 9575 0	1613 3175 0	Climb-up Ladder loc.civitas_ladder_dungeon_outer						2
+
+# Arceuus: house near 1687 3713
+1692 3714 0	1685 3714 1	Climb Stairs loc.archeuus_stairs_lower_right						2
+1685 3714 1	1692 3714 0	Climb Stairs loc.archeuus_stairs_upper_right						2
+1692 3715 0	1685 3715 1	Climb Stairs loc.archeuus_stairs_lower_right						2
+1685 3715 1	1692 3715 0	Climb Stairs loc.archeuus_stairs_upper_right						2
+1692 3716 0	1685 3716 1	Climb Stairs loc.archeuus_stairs_lower_left						2
+1685 3716 1	1692 3716 0	Climb Stairs loc.archeuus_stairs_upper_left						2
+1692 3717 0	1685 3717 1	Climb Stairs loc.archeuus_stairs_lower_left						2
+1685 3717 1	1692 3717 0	Climb Stairs loc.archeuus_stairs_upper_left						2
+1685 3722 1	1685 3730 2	Climb Stairs loc.archeuus_stairs_lower						2
+1685 3730 2	1685 3723 1	Climb Stairs loc.archeuus_stairs_upper						2
+1699 3715 1	1699 3722 2	Climb Stairs loc.archeuus_stairs_lower						2
+1699 3722 2	1699 3715 1	Climb Stairs loc.archeuus_stairs_upper						2
+
+# Arceuus: house first floor near 1632 3740
+1628 3745 0	1628 3738 1	Climb Stairs loc.archeuus_stairs_lower_left						2
+1629 3745 0	1629 3738 1	Climb Stairs loc.archeuus_stairs_lower_left						2
+1630 3745 0	1630 3738 1	Climb Stairs loc.archeuus_stairs_lower_right						2
+1631 3745 0	1631 3738 1	Climb Stairs loc.archeuus_stairs_lower_right						2
+1628 3738 1	1628 3745 0	Climb Stairs loc.archeuus_stairs_upper_left						2
+1629 3738 1	1629 3745 0	Climb Stairs loc.archeuus_stairs_upper_left						2
+1630 3738 1	1630 3745 0	Climb Stairs loc.archeuus_stairs_upper_right						2
+1631 3738 1	1631 3745 0	Climb Stairs loc.archeuus_stairs_upper_right						2
+
+# Arceuus: house first floor near 1720 3719
+1721 3724 0	1721 3717 1	Climb Stairs loc.archeuus_stairs_lower						2
+1721 3717 1	1721 3724 0	Climb Stairs loc.archeuus_stairs_upper						2
+
+# Wilderness God Wars Dungeon: the cave to the plane 3 cavern, and the crevice past the jutting wall down to the main dungeon
+3017 3740 0	3065 10159 3	Enter Cave loc.wilderness_gwd_entrance
+3018 3740 0	3065 10159 3	Enter Cave loc.wilderness_gwd_entrance
+3065 10159 3	3017 3740 0	Use Crevice loc.wilderness_gwd_crevice
+3066 10143 3	3062 10130 0	Use Crevice loc.wilderness_gwd_crevice
+3062 10130 0	3066 10143 3	Use Crevice loc.wilderness_gwd_crevice2
+3050 10165 3	3034 10158 0	Use Crevice loc.wilderness_gwd_crevice						1
+3034 10158 0	3050 10165 3	Use Crevice loc.wilderness_gwd_crevice2						1
+3055 10165 3	3052 10165 3	Move Boulder loc.ics_little_entrance_multi	60 stat.strength
+3052 10165 3	3055 10165 3	Move Boulder loc.ics_little_entrance_multi	60 stat.strength
+
+# Isle of Souls Dungeon: the cave in the east of the island, and the opening back out
+2310 2919 0	2167 9308 0	Enter Cave loc.sw_dungeon_entrance						3
+2167 9308 0	2310 2919 0	Exit Opening loc.sw_dungeon_exit						3
+
+# Fossil Island Wyvern Cave (north): Weve only lets players on a Slayer task attack the wyverns; anyone can enter
+3746 3779 0	3604 10231 0	Enter Cave Entrance loc.fossil_wyvern_cave_entrance
+3603 10231 0	3746 3779 0	Exit Cave Exit loc.fossil_wyvern_cave_exit
+3604 10231 0	3746 3779 0	Exit Cave Exit loc.fossil_wyvern_cave_exit
+
+# Crash Site Cavern: the fence opening north-west of the Grand Tree leads to the crash site, and its cavern entrance to the demonic gorilla cavern
+2435 3519 0	1987 5568 0	Pass-through Opening loc.mm2_stronghold_fence_multi			Monkey Madness II
+1987 5568 0	2435 3519 0	Pass-through Opening loc.mm2_stronghold_fence_multi
+2026 5611 0	2128 5647 0	Enter Cavern entrance loc.mm2_cavern_entrance
+2128 5647 0	2026 5611 0	Climb-up Rope loc.mm2_cave_boss_exit						3

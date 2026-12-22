@@ -145,18 +145,6 @@ id = "loc.castle_drakan_stairs_down_invisible"
 inherit = "loc.castle_drakan_stairs_down_invisible"
 contentGroup = "content.auto_travel_down"
 
-# 8 placements
-[[object]]
-id = "loc.civitas_palace_stairs_down"
-inherit = "loc.civitas_palace_stairs_down"
-contentGroup = "content.auto_travel_down"
-
-# 8 placements
-[[object]]
-id = "loc.civitas_palace_stairs_up"
-inherit = "loc.civitas_palace_stairs_up"
-contentGroup = "content.auto_travel_up"
-
 # 37 placements
 [[object]]
 id = "loc.civitas_stairs_1x3"
